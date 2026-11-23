@@ -19,6 +19,8 @@
 
     <!-- Web App Manifest & App Icons -->
     <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="shortcut icon" href="./favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
@@ -31,7 +33,7 @@
         rel="stylesheet">
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="./styles.css?v=11.0">
+    <link rel="stylesheet" href="./styles.css?v=12.0">
 </head>
 
 <body class="not-authenticated">
@@ -162,27 +164,27 @@
 
         <div class="mobile-drawer-scroll">
             <nav class="nav-menu">
-                <button class="nav-item active" data-view="home">
+                <button type="button" class="nav-item active" data-view="home">
                     <i data-lucide="home"></i>
                     <span>Home</span>
                 </button>
-                <button class="nav-item" data-view="search">
+                <button type="button" class="nav-item" data-view="search">
                     <i data-lucide="search"></i>
                     <span>Search</span>
                 </button>
-                <button class="nav-item" data-view="albums">
+                <button type="button" class="nav-item" data-view="albums">
                     <i data-lucide="disc-3"></i>
                     <span>Albums</span>
                 </button>
-                <button class="nav-item" data-view="library">
+                <button type="button" class="nav-item" data-view="library">
                     <i data-lucide="library"></i>
                     <span>Your Library</span>
                 </button>
-                <button class="nav-item" data-view="all-songs">
+                <button type="button" class="nav-item" data-view="all-songs">
                     <i data-lucide="disc"></i>
                     <span>All Songs</span>
                 </button>
-                <button class="nav-item" data-view="queue">
+                <button type="button" class="nav-item" data-view="queue">
                     <i data-lucide="list-music"></i>
                     <span>Queue</span>
                 </button>
@@ -247,23 +249,23 @@
             </div>
 
             <nav class="nav-menu">
-                <button class="nav-item active" data-view="home">
+                <button type="button" class="nav-item active" data-view="home">
                     <i data-lucide="home"></i>
                     <span>Home</span>
                 </button>
-                <button class="nav-item" data-view="search">
+                <button type="button" class="nav-item" data-view="search">
                     <i data-lucide="search"></i>
                     <span>Search</span>
                 </button>
-                <button class="nav-item" data-view="albums">
+                <button type="button" class="nav-item" data-view="albums">
                     <i data-lucide="disc-3"></i>
                     <span>Albums</span>
                 </button>
-                <button class="nav-item" data-view="library">
+                <button type="button" class="nav-item" data-view="library">
                     <i data-lucide="library"></i>
                     <span>Your Library</span>
                 </button>
-                <button class="nav-item" data-view="all-songs">
+                <button type="button" class="nav-item" data-view="all-songs">
                     <i data-lucide="disc"></i>
                     <span>All Songs</span>
                 </button>
@@ -1154,30 +1156,6 @@
     <!-- Floating Toast Notification -->
     <div id="mucify-toast" class="mucify-toast" style="display: none;"></div>
 
-    <!-- Mobile Bottom Navigation Bar (Fixed for phones & tablet portrait) -->
-    <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
-        <button class="mobile-nav-btn active" data-view="home">
-            <i data-lucide="home"></i>
-            <span>Home</span>
-        </button>
-        <button class="mobile-nav-btn" data-view="search">
-            <i data-lucide="search"></i>
-            <span>Search</span>
-        </button>
-        <button class="mobile-nav-btn" data-view="albums">
-            <i data-lucide="disc-3"></i>
-            <span>Albums</span>
-        </button>
-        <button class="mobile-nav-btn" data-view="library">
-            <i data-lucide="library"></i>
-            <span>Library</span>
-        </button>
-        <button class="mobile-nav-btn" data-view="all-songs">
-            <i data-lucide="disc"></i>
-            <span>Songs</span>
-        </button>
-    </nav>
-
     <!-- Mobile Full-Screen Now Playing Sheet -->
     <div class="mobile-full-player" id="mobile-full-player">
         <div class="mobile-player-bg-glow" id="mobile-player-bg-glow"></div>
@@ -1402,13 +1380,17 @@
         </div>
     </div>
 
-    <script src="./app2.js?v=4.1"></script>
-    <script src="./state-sync.js?v=1.1"></script>
+    <!-- Master Songs Database & Application Core (ES6 Modules) -->
+    <script type="module" src="./songs.js"></script>
+    <script type="module" src="./app2.js?v=4.8"></script>
+    <script defer src="./state-sync.js?v=1.4"></script>
     <!-- Firebase Authentication Logic -->
-    <script type="module" src="./firebase-auth.js?v=2.0"></script>
+    <script type="module" src="./firebase-auth.js?v=2.2"></script>
     <script>
         // Initialize Lucide Icons
-        lucide.createIcons();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            lucide.createIcons();
+        }
 
         // Register Service Worker with Background Sync check
         if ('serviceWorker' in navigator) {

@@ -7,7 +7,11 @@
  */
 
 // --- 1. Database of Songs (Imported via ES6 Module from songs.js) ---
-import { songs } from './songs.js';
+import { songs as rawSongs } from './songs.js';
+
+// Defensive sanitization: ensure songs is a clean array of valid song objects with ids
+export const songs = (Array.isArray(rawSongs) ? rawSongs : [])
+    .filter(s => s && typeof s === 'object' && s.id);
 
 // Expose on window for inter-module synchronization (e.g. state-sync.js, debugging)
 if (typeof window !== 'undefined') {
@@ -554,7 +558,7 @@ function initializeMucifyApp() {
             if (!foundSaved) {
                 const savedSongId = localStorage.getItem(STORAGE_KEY_CURRENT_SONG_ID);
                 if (savedSongId) {
-                    const idIndex = songs.findIndex(s => s.id === savedSongId);
+                    const idIndex = songs.findIndex(s => s && s.id === savedSongId);
                     if (idIndex !== -1) {
                         initialIndex = idIndex;
                         foundSaved = true;
@@ -884,15 +888,15 @@ function loadSong(song, shouldPlay = true) {
     audio._hasTriedLocalFallback = false;
     window.currentSong = song;
 
-    if (currentQueue[currentSongIndex] && currentQueue[currentSongIndex].id === song.id) {
+    if (currentQueue[currentSongIndex] && currentQueue[currentSongIndex]?.id === song?.id) {
         // Already pointing accurately
     } else {
-        const queueIdx = currentQueue.findIndex(s => s.id === song.id);
+        const queueIdx = currentQueue.findIndex(s => s && s.id === song?.id);
         if (queueIdx !== -1) {
             currentSongIndex = queueIdx;
         } else {
             currentQueue.splice(currentSongIndex, 0, song);
-            if (originalQueue && !originalQueue.some(s => s && s.id === song.id)) {
+            if (originalQueue && !originalQueue.some(s => s && s.id === song?.id)) {
                 originalQueue.splice(currentSongIndex, 0, song);
             }
         }
@@ -903,10 +907,10 @@ function loadSong(song, shouldPlay = true) {
     window.userQueue = userQueue;
 
     try {
-        const masterIdx = songs.findIndex(s => s.id === song.id);
+        const masterIdx = songs.findIndex(s => s && s.id === song?.id);
         const indexToSave = masterIdx !== -1 ? masterIdx : currentSongIndex;
         localStorage.setItem(STORAGE_KEY_CURRENT_INDEX, indexToSave.toString());
-        if (song.id) localStorage.setItem(STORAGE_KEY_CURRENT_SONG_ID, song.id);
+        if (song?.id) localStorage.setItem(STORAGE_KEY_CURRENT_SONG_ID, song.id);
     } catch (e) { }
 
     try {
@@ -969,7 +973,7 @@ function loadSong(song, shouldPlay = true) {
     if (elPlayerTitle) elPlayerTitle.textContent = song.title;
     if (elPlayerArtist) elPlayerArtist.textContent = song.artist;
 
-    syncLikeButtons(song.id);
+    syncLikeButtons(song?.id);
     syncMobileFullPlayer(song);
     updateNowPlayingPanel(song);
     updateActiveRowHighlight();
@@ -983,7 +987,7 @@ function loadSong(song, shouldPlay = true) {
 
     if (song && song.id) {
         if (shouldPlay) recordSongPlay(song.id);
-        listeningHistory = [song.id, ...listeningHistory.filter(id => id !== song.id)].slice(0, 20);
+        listeningHistory = [song.id, ...listeningHistory.filter(id => id && id !== song.id)].slice(0, 20);
         try {
             localStorage.setItem('mucify_listening_history', JSON.stringify(listeningHistory));
         } catch (e) { }
@@ -1254,7 +1258,7 @@ function toggleShuffle() {
             if (curOriginalIdx !== -1) {
                 remainingSongs = originalQueue.filter((_, idx) => idx !== curOriginalIdx);
             } else {
-                remainingSongs = originalQueue.filter(s => s && s.id !== currentTrack.id);
+                remainingSongs = originalQueue.filter(s => s && currentTrack?.id && s.id !== currentTrack.id);
             }
 
             const shuffledRemaining = fisherYatesShuffle(remainingSongs);
@@ -1265,7 +1269,7 @@ function toggleShuffle() {
             currentSongIndex = 0;
         }
 
-        playbackHistory = currentTrack ? [currentTrack.id] : [];
+        playbackHistory = currentTrack?.id ? [currentTrack.id] : [];
         showToast("Shuffle turned on");
     } else {
         // --- Spotify-Style Shuffle OFF ---
@@ -1408,7 +1412,7 @@ function syncLikeButtons(songId) {
 
     // 3. Mobile Action Sheet Header Like button
     const sheetLikeBtn = document.getElementById('mobile-sheet-header-like-btn');
-    const targetSong = songs.find(s => s.id === songId);
+    const targetSong = (songs || []).find(s => s && s.id === songId);
     if (sheetLikeBtn && targetSong) {
         const sheetTitle = document.getElementById('mobile-sheet-title');
         if (sheetTitle && sheetTitle.textContent === targetSong.title) {
@@ -1492,7 +1496,7 @@ function playPlaylist(playlistId) {
     const list = playlists[playlistId];
     if (!list || list.songs.length === 0) return;
 
-    const playlistSongs = songs.filter(s => list.songs.includes(s.id));
+    const playlistSongs = (songs || []).filter(s => s && list?.songs?.includes(s.id));
     if (playlistSongs.length > 0) {
         playSongFromContext(0, playlistSongs);
     }
@@ -1561,7 +1565,7 @@ function syncMobileFullPlayer(song) {
     }
 
     if (mLikeBtn) {
-        const isLiked = likedSongIds.includes(s.id);
+        const isLiked = Boolean(s?.id && likedSongIds.includes(s.id));
         mLikeBtn.classList.toggle('liked', isLiked);
         const icon = mLikeBtn.querySelector('svg, i');
         if (icon) {
@@ -1716,13 +1720,13 @@ function renderTopTracks() {
     if (!grid) return;
 
     // Filter songs that have recorded plays (> 0) and sort by play count descending
-    const playedSongs = songs
-        .filter(s => (songPlayCounts[s.id] || 0) > 0)
+    const playedSongs = (songs || [])
+        .filter(s => s && s.id && (songPlayCounts[s.id] || 0) > 0)
         .sort((a, b) => {
-            const countDiff = (songPlayCounts[b.id] || 0) - (songPlayCounts[a.id] || 0);
+            const countDiff = (songPlayCounts[b?.id] || 0) - (songPlayCounts[a?.id] || 0);
             if (countDiff !== 0) return countDiff;
-            const idxA = listeningHistory.indexOf(a.id);
-            const idxB = listeningHistory.indexOf(b.id);
+            const idxA = listeningHistory.indexOf(a?.id);
+            const idxB = listeningHistory.indexOf(b?.id);
             if (idxA !== -1 && idxB !== -1) return idxA - idxB;
             return 0;
         });
@@ -1740,7 +1744,8 @@ function renderTopTracks() {
     grid.innerHTML = '';
 
     topTracks.forEach((song) => {
-        const songIdx = songs.findIndex(s => s.id === song.id);
+        if (!song || !song.id) return;
+        const songIdx = songs.findIndex(s => s && s.id === song.id);
         const count = songPlayCounts[song.id] || 0;
         const card = document.createElement('div');
         card.className = 'music-card';
@@ -2045,9 +2050,10 @@ function renderLikedSongsView() {
     table.style.display = 'table';
     if (emptyMsg) emptyMsg.style.display = 'none';
 
-    const likedSongs = songs.filter(s => likedSongIds.includes(s.id));
+    const likedSongs = (songs || []).filter(s => s && s.id && likedSongIds.includes(s.id));
 
     likedSongs.forEach((song, idx) => {
+        if (!song || !song.id) return;
         const row = document.createElement('tr');
         row.setAttribute('data-song-id', song.id);
         const dateAdded = "Jul 5, 2026";
@@ -2148,12 +2154,16 @@ function formatTotalDuration(songList) {
 
 function getUpcomingQueue() {
     const list = [];
-    userQueue.forEach((s, idx) => {
-        list.push({ song: s, isUserQueued: true, userIdx: idx });
+    (Array.isArray(userQueue) ? userQueue : []).forEach((s, idx) => {
+        if (s && s.id) {
+            list.push({ song: s, isUserQueued: true, userIdx: idx });
+        }
     });
-    const upcomingContext = currentQueue.slice(currentSongIndex + 1);
+    const upcomingContext = (Array.isArray(currentQueue) ? currentQueue : []).slice(currentSongIndex + 1);
     upcomingContext.forEach((s, idx) => {
-        list.push({ song: s, isUserQueued: false, contextIdx: currentSongIndex + 1 + idx });
+        if (s && s.id) {
+            list.push({ song: s, isUserQueued: false, contextIdx: currentSongIndex + 1 + idx });
+        }
     });
     return list;
 }
@@ -2246,9 +2256,10 @@ function renderQueueAddModalList(query = '') {
         return;
     }
 
-    const upcomingIds = getUpcomingQueue().map(item => item.song.id);
+    const upcomingIds = getUpcomingQueue().map(item => item?.song?.id).filter(Boolean);
 
     filteredSongs.forEach(song => {
+        if (!song || !song.id) return;
         const item = document.createElement('div');
         item.className = 'queue-modal-item';
 
@@ -2572,7 +2583,8 @@ function renderAllSongsView() {
     if (!listBody) return;
     listBody.innerHTML = '';
 
-    songs.forEach((song, idx) => {
+    (songs || []).forEach((song, idx) => {
+        if (!song || !song.id) return;
         const row = document.createElement('tr');
         row.setAttribute('data-song-id', song.id);
         const dateAdded = "Jul 5, 2026";
@@ -2709,7 +2721,8 @@ function normalizeMovieName(albumStr) {
 
 function getAlbumsGroupedByDirectors() {
     const directorMap = new Map();
-    songs.forEach(song => {
+    (songs || []).forEach(song => {
+        if (!song || !song.id || !song.artist) return;
         const dirName = normalizeMusicDirector(song.artist);
         if (!directorMap.has(dirName)) {
             directorMap.set(dirName, {
@@ -2747,7 +2760,8 @@ function getAlbumsGroupedByDirectors() {
 
 function getAlbumsGroupedByMovies() {
     const movieMap = new Map();
-    songs.forEach(song => {
+    (songs || []).forEach(song => {
+        if (!song || !song.id || !song.album) return;
         const movName = normalizeMovieName(song.album);
         if (!movieMap.has(movName)) {
             movieMap.set(movName, {
@@ -2856,8 +2870,8 @@ function renderAlbumsView(resetDetail = false) {
     let filteredGroups = rawGroups;
     if (albumsSearchQuery) {
         filteredGroups = rawGroups.filter(g => {
-            const matchName = g.name.toLowerCase().includes(albumsSearchQuery);
-            const matchSong = g.songs.some(s => s.title.toLowerCase().includes(albumsSearchQuery) || (s.album && s.album.toLowerCase().includes(albumsSearchQuery)));
+            const matchName = g?.name?.toLowerCase().includes(albumsSearchQuery);
+            const matchSong = Array.isArray(g?.songs) && g.songs.some(s => s && ((s.title && s.title.toLowerCase().includes(albumsSearchQuery)) || (s.album && s.album.toLowerCase().includes(albumsSearchQuery))));
             return matchName || matchSong;
         });
     }
@@ -2956,7 +2970,7 @@ function renderAlbumDetailView(group) {
     if (detailTitle) detailTitle.textContent = group.name;
 
     let totalSec = 0;
-    group.songs.forEach(s => totalSec += (s.durationSec || 0));
+    (group?.songs || []).forEach(s => { if (s) totalSec += (s.durationSec || 0); });
     const totalMin = Math.floor(totalSec / 60);
     const totalRemainingSec = totalSec % 60;
     const durStr = totalMin > 0 ? `${totalMin} min ${totalRemainingSec} sec` : `${totalRemainingSec} sec`;
@@ -3098,10 +3112,11 @@ function renderPlaylistView(playlistId) {
 
     listBody.innerHTML = '';
 
-    const playlistSongs = songs.filter(s => list.songs.includes(s.id));
+    const playlistSongs = (songs || []).filter(s => s && list?.songs?.includes(s.id));
     if (headerStats) headerStats.textContent = `${playlistSongs.length} ${playlistSongs.length === 1 ? 'song' : 'songs'}`;
 
     playlistSongs.forEach((song, idx) => {
+        if (!song || !song.id) return;
         const row = document.createElement('tr');
         row.setAttribute('data-song-id', song.id);
         const dateAdded = "Jul 5, 2026";
@@ -3285,8 +3300,8 @@ function renderSearchHistory() {
     historyGrid.innerHTML = '';
 
     // Safely filter valid songs currently existing in database
-    const historySongs = listeningHistory
-        .map(id => songs.find(s => s.id === id))
+    const historySongs = (Array.isArray(listeningHistory) ? listeningHistory : [])
+        .map(id => (songs || []).find(s => s && s.id === id))
         .filter(Boolean);
 
     if (historySongs.length === 0) {
@@ -3331,11 +3346,11 @@ function renderSearchHistory() {
 
             if (removeBtn) {
                 e.stopPropagation();
-                listeningHistory = listeningHistory.filter(id => id !== song.id);
+                listeningHistory = (listeningHistory || []).filter(id => id && id !== song?.id);
                 localStorage.setItem('mucify_listening_history', JSON.stringify(listeningHistory));
                 renderSearchHistory();
             } else {
-                const songIdx = songs.findIndex(s => s.id === song.id);
+                const songIdx = (songs || []).findIndex(s => s && s.id === song?.id);
                 if (songIdx !== -1) {
                     playSongFromContext(songIdx, songs);
                 }
@@ -4559,7 +4574,7 @@ function openMobileActionSheetForSong(songId, context = null) {
 
     if (!sheet || !backdrop || !actionsList) return;
 
-    const song = songs.find(s => s.id === songId);
+    const song = (songs || []).find(s => s && s.id === songId);
     if (!song) return;
 
     const isLiked = likedSongIds.includes(songId);
@@ -4745,7 +4760,7 @@ function openMobileActionSheetForSong(songId, context = null) {
             } else if (typeof context.contextIdx === 'number') {
                 currentQueue.splice(context.contextIdx, 1);
             } else {
-                userQueue = userQueue.filter(s => s.id !== song.id);
+                userQueue = (userQueue || []).filter(s => s && song?.id && s.id !== song.id);
             }
             window.userQueue = userQueue;
             window.currentQueue = currentQueue;
@@ -4761,7 +4776,7 @@ function openMobileActionSheetForSong(songId, context = null) {
         itemRemovePl.onclick = () => {
             const pl = playlists[activePlaylistId];
             if (pl) {
-                pl.songs = pl.songs.filter(id => id !== songId);
+                pl.songs = (pl.songs || []).filter(id => id && id !== songId);
                 savePlaylists();
                 renderPlaylistView(activePlaylistId);
                 showToast(`Removed from "${pl.name}"`);
@@ -4927,7 +4942,7 @@ function showSongContextMenu(songId, x, y, context = null) {
     if (!menu) return;
 
     menu.innerHTML = '';
-    const song = songs.find(s => s.id === songId);
+    const song = (songs || []).find(s => s && s.id === songId);
     if (!song) return;
 
     const isLiked = likedSongIds.includes(songId);
@@ -5003,7 +5018,7 @@ function showSongContextMenu(songId, x, y, context = null) {
             } else if (typeof context.contextIdx === 'number') {
                 currentQueue.splice(context.contextIdx, 1);
             } else {
-                userQueue = userQueue.filter(s => s.id !== song.id);
+                userQueue = (userQueue || []).filter(s => s && song?.id && s.id !== song.id);
             }
             window.userQueue = userQueue;
             window.currentQueue = currentQueue;
@@ -5018,7 +5033,7 @@ function showSongContextMenu(songId, x, y, context = null) {
         itemPlay.className = 'context-menu-item';
         itemPlay.innerHTML = `<i data-lucide="play" style="width: 14px; height: 14px;"></i> <span>Play Track</span>`;
         itemPlay.addEventListener('click', () => {
-            const index = currentQueue.findIndex(s => s.id === songId);
+            const index = (currentQueue || []).findIndex(s => s && s.id === songId);
             if (index !== -1) {
                 playSongFromContext(index);
             } else {
@@ -5034,7 +5049,7 @@ function showSongContextMenu(songId, x, y, context = null) {
         itemPlayNext.addEventListener('click', (e) => {
             e.stopPropagation();
             menu.style.display = 'none';
-            const targetSong = songs.find(s => s.id === songId);
+            const targetSong = (songs || []).find(s => s && s.id === songId);
             if (targetSong) {
                 userQueue.unshift(targetSong);
                 window.userQueue = userQueue;
@@ -5052,7 +5067,7 @@ function showSongContextMenu(songId, x, y, context = null) {
         itemAddQueue.addEventListener('click', (e) => {
             e.stopPropagation();
             menu.style.display = 'none';
-            const targetSong = songs.find(s => s.id === songId);
+            const targetSong = (songs || []).find(s => s && s.id === songId);
             if (targetSong) {
                 userQueue.push(targetSong);
                 window.userQueue = userQueue;
@@ -5120,7 +5135,7 @@ function showSongContextMenu(songId, x, y, context = null) {
         removeItem.addEventListener('click', () => {
             const pl = playlists[activePlaylistId];
             if (pl) {
-                pl.songs = pl.songs.filter(id => id !== songId);
+                pl.songs = (pl.songs || []).filter(id => id && id !== songId);
                 savePlaylists();
                 renderPlaylistView(activePlaylistId);
                 showToast(`Removed from playlist`);

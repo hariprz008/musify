@@ -109,6 +109,9 @@ a {
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    position: relative;
+    z-index: 100;
+    pointer-events: auto;
 }
 
 .logo {
@@ -155,6 +158,12 @@ a {
     transition: var(--transition-fast);
     width: 100%;
     text-align: left;
+    position: relative;
+    pointer-events: auto !important;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
 }
 
 .nav-item i {
@@ -1751,6 +1760,11 @@ h1 {
     transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.mobile-drawer-backdrop:not(.open) {
+    display: none !important;
+    pointer-events: none !important;
+}
+
 .mobile-drawer-backdrop.open {
     display: block;
     opacity: 1;
@@ -1770,11 +1784,13 @@ h1 {
     z-index: 3001;
     flex-direction: column;
     transform: translateX(-100%);
+    pointer-events: none;
     transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mobile-drawer.open {
     transform: translateX(0);
+    pointer-events: auto;
 }
 
 .mobile-drawer-header {
@@ -1820,68 +1836,9 @@ h1 {
     padding: 8px 16px 4px 16px;
 }
 
-/* Mobile Bottom Navigation Bar */
+/* Mobile Bottom Navigation Bar (Removed) */
 .mobile-bottom-nav {
-    display: none;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: calc(58px + env(safe-area-inset-bottom, 0px));
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: rgba(18, 18, 20, 0.98);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    z-index: 2500;
-    align-items: center;
-    justify-content: space-around;
-}
-
-.mobile-nav-btn {
-    flex: 1;
-    height: 58px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    color: #8c8c8c;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    position: relative;
-    transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s ease;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.mobile-nav-btn i,
-.mobile-nav-btn svg {
-    width: 20px;
-    height: 20px;
-    stroke-width: 2.2px;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
-}
-
-.mobile-nav-btn span {
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: -0.2px;
-    line-height: 1;
-}
-
-.mobile-nav-btn:active {
-    transform: scale(0.92);
-}
-
-.mobile-nav-btn.active {
-    color: #ffffff;
-}
-
-.mobile-nav-btn.active i,
-.mobile-nav-btn.active svg {
-    color: var(--primary-green);
-    transform: scale(1.12);
+    display: none !important;
 }
 
 /* Mobile Full-Screen Now Playing Sheet */
@@ -2339,10 +2296,6 @@ h1 {
         display: flex;
     }
 
-    .mobile-bottom-nav {
-        display: flex !important;
-    }
-
     .mobile-full-player {
         display: flex !important;
     }
@@ -2419,12 +2372,12 @@ h1 {
 
     /* Scroll Container & View Wrappers */
     .scroll-container {
-        padding-bottom: 144px !important;
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
         -webkit-overflow-scrolling: touch;
     }
 
     .view-content-wrapper {
-        padding: 68px 14px 140px 14px !important;
+        padding: 68px 14px calc(76px + env(safe-area-inset-bottom, 0px)) 14px !important;
     }
 
     /* Floating Mini-Player Bar */
@@ -2432,7 +2385,7 @@ h1 {
         position: fixed !important;
         left: 8px !important;
         right: 8px !important;
-        bottom: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
         height: 56px !important;
         border-radius: 10px !important;
         background: rgba(24, 24, 28, 0.96) !important;
@@ -4898,6 +4851,12 @@ textarea {
 }
 
 /* iOS Add to Home Screen Modal */
+.ios-install-modal-backdrop[style*="display: none"],
+.ios-install-modal[style*="display: none"] {
+    display: none !important;
+    pointer-events: none !important;
+}
+
 .ios-install-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -5093,13 +5052,8 @@ body.pwa-standalone .mobile-drawer {
     padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
-body.pwa-standalone .mobile-bottom-nav {
-    height: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
-    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
-}
-
 body.pwa-standalone .player-bar {
-    bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
 body.pwa-standalone .mobile-full-player {
@@ -5883,23 +5837,32 @@ body.pwa-standalone .mobile-full-player {
 }
 
 .auth-screen.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    display: none !important;
 }
 
 /* Keep app mounted so data renders in background, while auth screen locks user interaction */
-body.not-authenticated .app-container {
+body.not-authenticated:not(.guest-mode) .app-container {
     filter: blur(8px);
     pointer-events: none;
     user-select: none;
     transition: filter 0.4s ease;
 }
 
-body.not-authenticated .mobile-bottom-nav,
-body.not-authenticated .floating-mini-player,
-body.not-authenticated .mobile-drawer {
+body.not-authenticated:not(.guest-mode) .floating-mini-player,
+body.not-authenticated:not(.guest-mode) .mobile-drawer {
     display: none !important;
+}
+
+/* Unblock application whenever auth screen is hidden or user is authenticated / guest */
+body.authenticated .app-container,
+body.guest-mode .app-container,
+.auth-screen.hidden~.app-container {
+    filter: none !important;
+    pointer-events: auto !important;
+    user-select: auto !important;
 }
 
 .auth-card {
