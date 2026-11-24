@@ -1539,8 +1539,7 @@ export const songs = [
         "duration": "05:22",
         "cover": "https://www.masstamilan.dev/w/dheena-2001.webp",
         "artistBio": ""
-    }
-    [
+    },
     {
         "id": "song-139",
         "title": "Aadungada Yennai Suththi",
@@ -1601,50 +1600,46 @@ export const songs = [
         "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWIurX04LF2UDM6r0uMqToeqcjZ8OenS96BmhhV-vMHw&s=10",
         "artistBio": ""
     },
-    [
-        {
-            "id": "song-145",
-            "title": "Dole Dole Than",
-            "artist": "Mani Sharma",
-            "album": "Pokkiri",
-            "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795361691/Dole-Dole-Than_hrflkz.mp3",
-            "duration": "04:43",
-            "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWIurX04LF2UDM6r0uMqToeqcjZ8OenS96BmhhV-vMHw&s=10",
-            "artistBio": ""
-        },
-        {
-            "id": "song-146",
-            "title": "Nee Mutham Ondru",
-            "artist": "Mani Sharma",
-            "album": "Pokkiri",
-            "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795361697/Nee-Mutham-Ondru_nslbpz.mp3",
-            "duration": "04:51",
-            "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWIurX04LF2UDM6r0uMqToeqcjZ8OenS96BmhhV-vMHw&s=10",
-            "artistBio": ""
-        },
-        {
-            "id": "song-147",
-            "title": "Arasan Theme",
-            "artist": "Anirudh Ravichander",
-            "album": "Arasan",
-            "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795362699/Arasan_Theme_slz66u.mp3",
-            "duration": "01:35",
-            "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrFM1IS-a8h_qixJ9WUdVC1gn5y0kTqtBS4EudkFtjuA&s=10",
-            "artistBio": ""
-        },
-        {
-            "id": "song-148",
-            "title": "Fire Song",
-            "artist": "Anirudh Ravichander",
-            "album": "Arasan",
-            "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795362703/Fire_Song_ewx7i1.mp3",
-            "duration": "01:41",
-            "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrFM1IS-a8h_qixJ9WUdVC1gn5y0kTqtBS4EudkFtjuA&s=10",
-            "artistBio": ""
-        }
-    ]
-
-    ]
+    {
+        "id": "song-145",
+        "title": "Dole Dole Than",
+        "artist": "Mani Sharma",
+        "album": "Pokkiri",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795361691/Dole-Dole-Than_hrflkz.mp3",
+        "duration": "04:43",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWIurX04LF2UDM6r0uMqToeqcjZ8OenS96BmhhV-vMHw&s=10",
+        "artistBio": ""
+    },
+    {
+        "id": "song-146",
+        "title": "Nee Mutham Ondru",
+        "artist": "Mani Sharma",
+        "album": "Pokkiri",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795361697/Nee-Mutham-Ondru_nslbpz.mp3",
+        "duration": "04:51",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWIurX04LF2UDM6r0uMqToeqcjZ8OenS96BmhhV-vMHw&s=10",
+        "artistBio": ""
+    },
+    {
+        "id": "song-147",
+        "title": "Arasan Theme",
+        "artist": "Anirudh Ravichander",
+        "album": "Arasan",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795362699/Arasan_Theme_slz66u.mp3",
+        "duration": "01:35",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrFM1IS-a8h_qixJ9WUdVC1gn5y0kTqtBS4EudkFtjuA&s=10",
+        "artistBio": ""
+    },
+    {
+        "id": "song-148",
+        "title": "Fire Song",
+        "artist": "Anirudh Ravichander",
+        "album": "Arasan",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795362703/Fire_Song_ewx7i1.mp3",
+        "duration": "01:41",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrFM1IS-a8h_qixJ9WUdVC1gn5y0kTqtBS4EudkFtjuA&s=10",
+        "artistBio": ""
+    }
 ];
 
 
