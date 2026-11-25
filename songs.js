@@ -689,7 +689,7 @@ export const songs = [
         "id": "song-61",
         "title": "Yedho Ondru Ennai",
         "artist": "yuvan shankar raja",
-        "album": "paiyaa",
+        "album": "Paiya",
         "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1792483713/Yedho-Ondru-Ennai_qarjl4.mp3",
         "duration": "05:37",
         "durationSec": "337",
@@ -1639,7 +1639,318 @@ export const songs = [
         "duration": "01:41",
         "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrFM1IS-a8h_qixJ9WUdVC1gn5y0kTqtBS4EudkFtjuA&s=10",
         "artistBio": ""
+    },
+    {
+        "id": "song-149",
+        "title": "Suthuthe Suthuthe Bhoomi",
+        "artist": "yuvan shankar raja",
+        "album": "Paiya",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614973/Suthuthe-Suthuthe-Bhoomi_kubcah.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwTlANBUUuheb-f4YSSyQFR7m6rrgbU3g0VwFi-HmPbQ&s=10",
+        "artistBio": ""
+    },
+    {
+        "id": "song-150",
+        "title": "Poongatre Poongatre",
+        "artist": "yuvan shankar raja",
+        "album": "Paiya",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614970/Poongatre-Poongatre_egwqdi.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwTlANBUUuheb-f4YSSyQFR7m6rrgbU3g0VwFi-HmPbQ&s=10",
+        "artistBio": ""
+    },
+    {
+        "id": "song-151",
+        "title": "Thuli Thuli Mazhaiyaai",
+        "artist": "yuvan shankar raja",
+        "album": "Paiya",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614979/Thuli-Thuli-Mazhaiyaai_hlct7j.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwTlANBUUuheb-f4YSSyQFR7m6rrgbU3g0VwFi-HmPbQ&s=10",
+        "artistBio": ""
+    },
+    {
+        "id": "song-152",
+        "title": "Adada Mazhaida",
+        "artist": "yuvan shankar raja",
+        "album": "Paiya",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614987/Adada-Mazhaida_nmqeeo.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwTlANBUUuheb-f4YSSyQFR7m6rrgbU3g0VwFi-HmPbQ&s=10",
+        "artistBio": ""
+    },
+    {
+        "id": "song-153",
+        "title": "En Kadhal Solla",
+        "artist": "yuvan shankar raja",
+        "album": "Paiya",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614987/En-Kadhal-Solla_ncjejy.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwTlANBUUuheb-f4YSSyQFR7m6rrgbU3g0VwFi-HmPbQ&s=10",
+        "artistBio": ""
+    },
+    {
+        "id": "song-154",
+        "title": "Baththa Avatharam",
+        "artist": "sai abhyankkar",
+        "album": "Baththa",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614540/Baththa_Avatharam_s4qjtu.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy2sP_iKY86VDrav3TR86pUli8GItvAzOmFbIMrePxdA&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-155",
+        "title": "Baththa Lacrimosa",
+        "artist": "sai abhyankkar",
+        "album": "Baththa",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614549/Baththa_Lacrimosa_puyzpe.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy2sP_iKY86VDrav3TR86pUli8GItvAzOmFbIMrePxdA&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-156",
+        "title": "The Feel of Baththa",
+        "artist": "sai abhyankkar",
+        "album": "Baththa",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614551/The_Feel_of_Baththa_oqvn8r.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy2sP_iKY86VDrav3TR86pUli8GItvAzOmFbIMrePxdA&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-157",
+        "title": "Cheen Dapak Dum Dum",
+        "artist": "sai abhyankkar",
+        "album": "Baththa",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614559/Cheen_Dapak_Dum_Dum_erwg2j.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy2sP_iKY86VDrav3TR86pUli8GItvAzOmFbIMrePxdA&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-158",
+        "title": "Jiguchikkan",
+        "artist": "sai abhyankkar",
+        "album": "Baththa",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614566/Jiguchikkan_ckeszm.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy2sP_iKY86VDrav3TR86pUli8GItvAzOmFbIMrePxdA&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-159",
+        "title": "Mozhiye",
+        "artist": "sai abhyankkar",
+        "album": "Baththa",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614571/Mozhiye_kgl916.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy2sP_iKY86VDrav3TR86pUli8GItvAzOmFbIMrePxdA&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-160",
+        "title": "Magale",
+        "artist": "sai abhyankkar",
+        "album": "Baththa",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614577/Magale_m8yibj.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy2sP_iKY86VDrav3TR86pUli8GItvAzOmFbIMrePxdA&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-161",
+        "title": "Vaazhanum Baththa",
+        "artist": "sai abhyankkar",
+        "album": "Baththa",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614578/Vaazhanum_Baththa_cgdwnw.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy2sP_iKY86VDrav3TR86pUli8GItvAzOmFbIMrePxdA&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-162",
+        "title": "Chellame Magale Mohan Kannan Version",
+        "artist": "sai abhyankkar",
+        "album": "Baththa",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795614579/Chellame_Magale_Mohan_Kannan_Version_x9rkeu.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy2sP_iKY86VDrav3TR86pUli8GItvAzOmFbIMrePxdA&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-163",
+        "title": "Kattam Katti Vaaraapla",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616156/Kattam_Katti_Vaaraapla_vjgssq.mp3",
+        "duration": "1:06",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-164",
+        "title": "Kombendhi",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616158/Kombendhi_tmam7z.mp3",
+        "duration": "3:11",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-165",
+        "title": "Repeat",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616173/Repeat_kpdacy.mp3",
+        "duration": "1:34",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-166",
+        "title": "Respectaa",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616173/Respectaa_jwvmhs.mp3",
+        "duration": "2:05",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-167",
+        "title": "Raasaadhi Raasan",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616177/Raasaadhi_Raasan_iv6trr.mp3",
+        "duration": "2:34",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-168",
+        "title": "Killin em",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616180/Killin_em_kspqr7.mp3",
+        "duration": "1:34",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-169",
+        "title": "Scenuke Scene",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616181/Scenuke_Scene_dxbtp4.mp3",
+        "duration": "1:08",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-170",
+        "title": "Unakke Nizhalaanen",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616191/Unakke_Nizhalaanen_zn5zzb.mp3",
+        "duration": "2:39",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-171",
+        "title": "Maatikichu",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616194/Maatikichu_ttctdz.mp3",
+        "duration": "1:43",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-172",
+        "title": "Aathi Iva Yarraa",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616195/Aathi_Iva_Yarraa_gnvghs.mp3",
+        "duration": "3:07",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-173",
+        "title": "Aeroplane",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616196/Aeroplane_lchzzr.mp3",
+        "duration": "2:27",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-174",
+        "title": "Ayya Scene",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616200/Ayya_Scene_e6a4mb.mp3",
+        "duration": "1:05",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-175",
+        "title": "Aathiram",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616206/Aathiram_j9qtmi.mp3",
+        "duration": "1:58",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-176",
+        "title": "Imaginoromancophilia",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616209/Imaginoromancophilia_vurfpx.mp3",
+        "duration": "2:55",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-177",
+        "title": "Maayangal Saathiyam",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616211/Maayangal_Saathiyam_vzp5rw.mp3",
+        "duration": "3:51",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-178",
+        "title": "Kaathu Veesum Desam",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616212/Kaathu_Veesum_Desam_fcwiq9.mp3",
+        "duration": "2:39",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
+    },
+    {
+        "id": "song-179",
+        "title": "Hello",
+        "artist": "Sushin Shyam",
+        "album": "Scene",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795616215/Hello_onxtle.mp3",
+        "duration": "1:32",
+        "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
+        "artistBio": ""
     }
+
 ];
 
 
