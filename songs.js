@@ -292,12 +292,12 @@ export const songs = [
     {
         "id": "song-25",
         "title": "Ain't no body",
-        "artist": "anirudh",
-        "album": "dc",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
         "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1791646002/Ain_t_Nobody_From__DC__-_Anirudh_Ravichander_vyodli.mp3",
         "duration": "3:59",
         "durationsec": 239,
-        "cover": "data:image/jpeg;base64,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",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
         "artistBio": ""
     },
     {
@@ -458,7 +458,7 @@ export const songs = [
         "id": "song-40",
         "title": "Kuthu Vilakku",
         "artist": "kannan",
-        "album": "Taml padam",
+        "album": "Tamil padam",
         "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1791648149/Kuthu_Vilakku_-_Kannan_fo1twx.mp3",
         "duration": "4:22",
         "durationSec": "262",
@@ -1949,8 +1949,367 @@ export const songs = [
         "duration": "1:32",
         "cover": "https://www.masstamilan.dev/w/scene-tamil-2026.webp",
         "artistBio": ""
+    },
+    {
+        "id": "song-180",
+        "title": "OM Special Duty",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710806/O.M_Special_Duty_g2epau.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-181",
+        "title": "Motion Poster Rap Undercover Unit Theme",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710806/Motion_Poster_Rap_-_Undercover_Unit_Theme_qxl50x.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-182",
+        "title": "Naam Saala",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710807/Naam_Saala_o3o5au.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-183",
+        "title": "Fayaa Theme",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710810/Fayaa_-_Theme_uvja0o.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-184",
+        "title": "Judas Kiss Theme",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710812/Judas_Kiss_-_Theme_xymqar.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-185",
+        "title": "Pethare",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710816/Pethare_wlgkfy.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-186",
+        "title": "Phantom Of Dubai Theme",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710818/Phantom_Of_Dubai_-_Theme_aset6s.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-187",
+        "title": "Siya Entry",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710819/Siya_Entry_uuckrj.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-188",
+        "title": "FA FA FA",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710823/FA_FA_FA_elougn.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-189",
+        "title": "Urave Nyayama",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710823/Urave_Nyayama_jn2aif.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-190",
+        "title": "Two Phones",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710831/Two_Phones_snd62f.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-191",
+        "title": "Alaakaa Loova Unplugged",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710832/Alaakaa_Loova_Unplugged_c4uwcb.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-192",
+        "title": "Sit Back n Relax Theme",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710836/Sit_Back_n_Relax_-_Theme_lomb6s.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-193",
+        "title": "Senjudare",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710838/Senjudare_dsxkbp.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-194",
+        "title": "Life Of Malayali",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710840/Life_Of_Malayali_q6dweg.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-195",
+        "title": "Veezha Veera",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710843/Veezha_Veera_mkwork.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-196",
+        "title": "Dilruba",
+        "artist": "Sai Abhyankkar",
+        "album": "Om",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795710844/Dilruba_srwgce.mp3",
+        "duration": "",
+        "cover": "https://upload.wikimedia.org/wikipedia/en/3/3a/O.M_Operation_Mole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+        "artistBio": ""
+    },
+    {
+        "id": "song-197",
+        "title": "Theme Music",
+        "artist": "Kannan",
+        "album": "Tamil Padam",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795711904/Theme_Music_bwz59w.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUM1D2x3PC6-EuAyHgv6yLMBRP7W7LXrLdEOtES_JJ6Q&s=10",
+        "artistBio": ""
+    },
+    {
+        "id": "song-198",
+        "title": "Oru Sooravali",
+        "artist": "Kannan",
+        "album": "Tamil Padam",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795711912/Oru_Sooravali_ac0mg1.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUM1D2x3PC6-EuAyHgv6yLMBRP7W7LXrLdEOtES_JJ6Q&s=10",
+        "artistBio": ""
+    },
+    {
+        "id": "song-199",
+        "title": "Pacha Manja",
+        "artist": "Kannan",
+        "album": "Tamil Padam",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795711920/Pacha_Manja_jjr4lv.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUM1D2x3PC6-EuAyHgv6yLMBRP7W7LXrLdEOtES_JJ6Q&s=10",
+        "artistBio": ""
+    },
+    {
+        "id": "song-200",
+        "title": "O Maha Zeeya",
+        "artist": "Kannan",
+        "album": "Tamil Padam",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795711924/O_Maha_Zeeya_ibqyvr.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUM1D2x3PC6-EuAyHgv6yLMBRP7W7LXrLdEOtES_JJ6Q&s=10",
+        "artistBio": ""
+    },
+    {
+        "id": "song-201",
+        "title": "Malayla",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712081/Malayla_cw0tho.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-202",
+        "title": "Das and Parvathy Instrumental",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712088/Das_and_Parvathy_Instrumental_kgp9uc.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-203",
+        "title": "Namaste",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712091/Namaste_k8tm8c.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-204",
+        "title": "Raga of Revenge",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712103/Raga_of_Revenge_vbaj2a.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-205",
+        "title": "Thaalam Trip Instrumental",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712118/Thaalam_Trip_Instrumental_ifkfys.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-206",
+        "title": "Hangova",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712119/Hangova_frz326.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-207",
+        "title": "Jaya Jaya Shankara",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712121/Jaya_Jaya_Shankara_fncr1t.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-208",
+        "title": "The Rose Instrumental",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712134/The_Rose_Instrumental_cwj4tj.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-209",
+        "title": "Dont Give A Damn",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712134/Don_t_Give_A_Damn_vyy5tk.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-210",
+        "title": "Raga of Madness",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712135/Raga_of_Madness_xxk1li.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-211",
+        "title": "Echoes of DC Instrumental",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712137/Echoes_of_DC_Instrumental_c8tbkt.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-212",
+        "title": "Bloody Band",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712144/Bloody_Band_txl4xm.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-213",
+        "title": "Vizhigale",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712145/Vizhigale_s6tuow.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-214",
+        "title": "Bloody Valentine Instrumental",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712145/Bloody_Valentine_Instrumental_dao37o.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
+    },
+    {
+        "id": "song-215",
+        "title": "Bum Baa Diga Diga",
+        "artist": "Anirudh Ravichander",
+        "album": "DC",
+        "url": "https://res.cloudinary.com/dxvguv2vw/video/upload/v1795712152/Bum_Baa_Diga_Diga_vob12z.mp3",
+        "duration": "",
+        "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixOITYZpazjXVi4xAP094YkiHujlCGETRZcGW0yKuFQ&s",
+        "artistBio": ""
     }
-
 ];
 
 
