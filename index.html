@@ -23,7 +23,9 @@
     <link rel="shortcut icon" href="./favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+    <link rel="apple-touch-icon-precomposed" href="./assets/icons/apple-touch-icon.png">
 
     <!-- Google Fonts for premium typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,14 +35,19 @@
         rel="stylesheet">
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="./styles.css?v=2">
+    <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 
 <body class="not-authenticated">
 
     <!-- Firebase Authentication Gateway Screen -->
     <div id="auth-screen" class="auth-screen" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
-        <div class="auth-card">
+        <div class="auth-card" style="position: relative;">
+            <!-- Close Button for Modal Dismissal (Guest Mode / Re-opening) -->
+            <button type="button" id="auth-screen-close-btn" class="auth-screen-close-btn" aria-label="Close"
+                style="position: absolute; top: 16px; right: 16px; background: rgba(255, 255, 255, 0.08); border: none; color: #aaa; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; z-index: 10;">
+                <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+            </button>
             <!-- Brand Icon & Title -->
             <div class="auth-brand">
                 <div class="auth-logo-wrap">
@@ -322,7 +329,8 @@
                             <a href="./mucify.apk" download="mucify.apk" id="profile-install-btn"><i
                                     data-lucide="download" class="dropdown-icon"></i>
                                 Download App</a>
-                            <a href="#"><i data-lucide="user" class="dropdown-icon"></i> Account</a>
+                            <a href="#" id="profile-account-btn"><i data-lucide="user" class="dropdown-icon"></i>
+                                Account</a>
                             <a href="#"><i data-lucide="settings" class="dropdown-icon"></i> Settings</a>
                             <div class="dropdown-divider"></div>
                             <a href="#" id="login-nav-btn" style="display: none;"><i data-lucide="log-in"
@@ -746,32 +754,34 @@
                             </div>
                         </div>
 
-                        <!-- Action Bar (Play All, Shuffle, In-album Sort) -->
+                        <!-- Action Bar (Play All, In-album Sort, Shuffle) -->
                         <div class="playlist-action-bar album-detail-actions">
                             <div class="album-actions-left">
                                 <button class="playlist-play-btn" id="album-detail-play-btn" title="Play All Songs">
                                     <i data-lucide="play" fill="#000" color="#000" class="btn-play-icon"></i>
                                 </button>
+                            </div>
+
+                            <div class="album-actions-right">
+                                <div class="album-sort-control">
+                                    <label for="album-tracks-sort" class="sort-label">
+                                        <i data-lucide="arrow-up-down" class="small-icon"></i>
+                                        <span>Sort Tracks:</span>
+                                    </label>
+                                    <select id="album-tracks-sort" class="albums-sort-dropdown">
+                                        <option value="default" selected>Default Order</option>
+                                        <option value="title-asc">Title (A → Z)</option>
+                                        <option value="title-desc">Title (Z → A)</option>
+                                        <option value="duration-desc">Duration (Longest)</option>
+                                        <option value="duration-asc">Duration (Shortest)</option>
+                                        <option value="album-asc">Movie / Album</option>
+                                    </select>
+                                </div>
                                 <button class="album-action-secondary-btn" id="album-detail-shuffle-btn"
                                     title="Shuffle Play">
                                     <i data-lucide="shuffle" class="small-icon"></i>
                                     <span>Shuffle</span>
                                 </button>
-                            </div>
-
-                            <div class="album-actions-right">
-                                <label for="album-tracks-sort" class="sort-label">
-                                    <i data-lucide="arrow-up-down" class="small-icon"></i>
-                                    <span>Sort Tracks:</span>
-                                </label>
-                                <select id="album-tracks-sort" class="albums-sort-dropdown">
-                                    <option value="default" selected>Default Order</option>
-                                    <option value="title-asc">Title (A → Z)</option>
-                                    <option value="title-desc">Title (Z → A)</option>
-                                    <option value="duration-desc">Duration (Longest)</option>
-                                    <option value="duration-asc">Duration (Shortest)</option>
-                                    <option value="album-asc">Movie / Album</option>
-                                </select>
                             </div>
                         </div>
 
@@ -798,6 +808,12 @@
 
                 <!-- 5. Liked Songs View -->
                 <section id="liked-songs-view" class="content-view" style="display: none;">
+                    <div class="playlist-detail-nav">
+                        <button id="liked-back-btn" class="album-back-btn" aria-label="Back">
+                            <i data-lucide="arrow-left" class="small-icon"></i>
+                            <span>Back</span>
+                        </button>
+                    </div>
                     <div class="view-header-bg liked-view-bg"></div>
                     <div class="playlist-header-container">
                         <div class="playlist-art-wrapper liked-songs-art">
@@ -817,8 +833,17 @@
                     </div>
 
                     <div class="playlist-action-bar">
-                        <button class="playlist-play-btn" id="liked-play-btn"><i data-lucide="play" fill="#000"
-                                color="#000" class="btn-play-icon"></i></button>
+                        <div class="playlist-actions-left">
+                            <button class="playlist-play-btn" id="liked-play-btn" title="Play Liked Songs"><i
+                                    data-lucide="play" fill="#000" color="#000" class="btn-play-icon"></i></button>
+                        </div>
+                        <div class="playlist-actions-right">
+                            <button class="album-action-secondary-btn playlist-shuffle-btn" id="liked-shuffle-btn"
+                                title="Shuffle Play">
+                                <i data-lucide="shuffle" class="small-icon"></i>
+                                <span>Shuffle</span>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="playlist-songs-list-container">
@@ -847,6 +872,12 @@
 
                 <!-- 5. General Playlist View (Dynamic for Playlists) -->
                 <section id="playlist-view" class="content-view" style="display: none;">
+                    <div class="playlist-detail-nav">
+                        <button id="playlist-back-btn" class="album-back-btn" aria-label="Back">
+                            <i data-lucide="arrow-left" class="small-icon"></i>
+                            <span>Back</span>
+                        </button>
+                    </div>
                     <div class="view-header-bg" id="playlist-view-bg"></div>
                     <div class="playlist-header-container" style="position: relative;">
                         <div class="playlist-art-wrapper">
@@ -885,8 +916,17 @@
                     </div>
 
                     <div class="playlist-action-bar">
-                        <button class="playlist-play-btn" id="playlist-play-btn-action" title="Play Playlist"><i
-                                data-lucide="play" fill="#000" color="#000" class="btn-play-icon"></i></button>
+                        <div class="playlist-actions-left">
+                            <button class="playlist-play-btn" id="playlist-play-btn-action" title="Play Playlist"><i
+                                    data-lucide="play" fill="#000" color="#000" class="btn-play-icon"></i></button>
+                        </div>
+                        <div class="playlist-actions-right">
+                            <button class="album-action-secondary-btn playlist-shuffle-btn" id="playlist-shuffle-btn"
+                                title="Shuffle Play">
+                                <i data-lucide="shuffle" class="small-icon"></i>
+                                <span>Shuffle</span>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="playlist-songs-list-container">
@@ -1404,12 +1444,59 @@
         </div>
     </div>
 
+    <!-- Account Details Modal -->
+    <div id="account-modal" class="account-modal-backdrop" style="display: none;" role="dialog" aria-modal="true"
+        aria-labelledby="account-modal-title">
+        <div class="account-modal-card">
+            <div class="account-modal-header">
+                <div class="account-header-left">
+                    <div class="account-avatar-wrapper">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&h=80"
+                            alt="Profile" id="account-modal-avatar" class="account-modal-avatar profile-pic">
+                    </div>
+                    <div>
+                        <h2 class="account-modal-title" id="account-modal-title">Account Details</h2>
+                        <span class="account-modal-badge" id="account-modal-badge">Mucify Member</span>
+                    </div>
+                </div>
+                <button type="button" class="account-modal-close-btn" id="account-modal-close-btn"
+                    aria-label="Close Account Details">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="account-modal-body">
+                <div class="account-info-row">
+                    <span class="account-info-label">Display Name</span>
+                    <span class="account-info-value" id="account-modal-name">Guest User</span>
+                </div>
+                <div class="account-info-row">
+                    <span class="account-info-label">Email Address</span>
+                    <span class="account-info-value" id="account-modal-email">Not signed in</span>
+                </div>
+                <div class="account-info-row">
+                    <span class="account-info-label">Authentication Status</span>
+                    <span class="account-info-value" id="account-modal-status">Signed In</span>
+                </div>
+                <div class="account-info-row">
+                    <span class="account-info-label">Sign-in Provider</span>
+                    <span class="account-info-value" id="account-modal-provider">Google / Microsoft</span>
+                </div>
+            </div>
+            <div class="account-modal-footer">
+                <button type="button" class="account-modal-action-btn primary" id="account-modal-login-btn"
+                    style="display: none; background: var(--primary-green); color: #000; border: none; font-weight: 700; font-size: 14px; padding: 10px 24px; border-radius: 24px; cursor: pointer; margin-right: 8px;">Sign
+                    In</button>
+                <button type="button" class="account-modal-done-btn" id="account-modal-done-btn">Done</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Master Songs Database & Application Core (ES6 Modules) -->
-    <script type="module" src="./songs.js?v=2"></script>
-    <script type="module" src="./app2.js?v=2"></script>
-    <script defer src="./state-sync.js?v=2"></script>
+    <script type="module" src="./songs.js?v=4"></script>
+    <script type="module" src="./app2.js?v=4"></script>
+    <script defer src="./state-sync.js?v=4"></script>
     <!-- Firebase Authentication Logic -->
-    <script type="module" src="./firebase-auth.js?v=2"></script>
+    <script type="module" src="./firebase-auth.js?v=4"></script>
     <script>
         // Initialize Lucide Icons
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
