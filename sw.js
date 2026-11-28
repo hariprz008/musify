@@ -4,7 +4,7 @@
  * Uses a Network-First strategy for HTML, CSS, and JS to ensure installed PWA updates immediately.
  */
 
-const CACHE_NAME = 'mucify-cache-v3.0.0';
+const CACHE_NAME = 'mucify-cache-v3.3.0';
 
 const PRECACHE_ASSETS = [
     './',
@@ -16,6 +16,9 @@ const PRECACHE_ASSETS = [
     './firebase-auth.js',
     './manifest.webmanifest',
     './manifest.json',
+    './favicon.ico',
+    './apple-touch-icon.png',
+    './apple-touch-icon-precomposed.png',
     './assets/icons/icon-192.png',
     './assets/icons/icon-512.png',
     './assets/icons/icon-512-maskable.png',
