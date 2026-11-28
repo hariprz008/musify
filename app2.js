@@ -1152,7 +1152,10 @@ function updateShuffleUI() {
     const targets = [
         elShuffleBtn,
         document.getElementById('mobile-btn-shuffle'),
-        typeof getMiniEl === 'function' ? getMiniEl('mini-btn-shuffle') : document.getElementById('mini-btn-shuffle')
+        typeof getMiniEl === 'function' ? getMiniEl('mini-btn-shuffle') : document.getElementById('mini-btn-shuffle'),
+        document.getElementById('album-detail-shuffle-btn'),
+        document.getElementById('playlist-shuffle-btn'),
+        document.getElementById('liked-shuffle-btn')
     ];
 
     targets.forEach(btn => {
@@ -1704,12 +1707,52 @@ function navigate(viewName, addToHistory = true, playlistId = null) {
         }
         viewHistory.push({ view: viewName, playlistId: playlistId });
         historyIndex = viewHistory.length - 1;
+
+        // Push browser History state for mobile swipe/back gesture support on playlists
+        if (viewName === 'playlist' || viewName === 'liked') {
+            const plId = (viewName === 'liked' || playlistId === 'liked') ? 'liked' : playlistId;
+            try {
+                history.pushState(
+                    { view: 'playlist', id: plId },
+                    '',
+                    '#playlist-' + encodeURIComponent(plId)
+                );
+            } catch (e) {
+                console.warn('[History] pushState failed for playlist:', e);
+            }
+        }
     }
 
     updateNavArrowStates();
     updateActiveRowHighlight();
 }
 window.navigate = navigate;
+
+function closePlaylistView(fromPopState = false) {
+    if (currentView !== 'playlist' && currentView !== 'liked') return;
+
+    if (!fromPopState && window.history.state?.view === 'playlist') {
+        try {
+            window.history.back();
+            return;
+        } catch (e) {
+            console.warn('[History] history.back() failed, falling back to manual close:', e);
+        }
+    }
+
+    let targetView = 'library';
+    if (viewHistory && historyIndex > 0) {
+        for (let i = historyIndex - 1; i >= 0; i--) {
+            const h = viewHistory[i];
+            if (h && h.view !== 'playlist' && h.view !== 'liked') {
+                targetView = h.view;
+                break;
+            }
+        }
+    }
+    navigate(targetView, false);
+}
+window.closePlaylistView = closePlaylistView;
 
 function updateNavArrowStates() {
     if (!elNavBack || !elNavForward) return;
@@ -2128,6 +2171,27 @@ function renderLikedSongsView() {
 
         listBody.appendChild(row);
     });
+
+    const likedShuffleBtn = document.getElementById('liked-shuffle-btn');
+    if (likedShuffleBtn) {
+        const newShuffleBtn = likedShuffleBtn.cloneNode(true);
+        likedShuffleBtn.replaceWith(newShuffleBtn);
+        newShuffleBtn.addEventListener('click', () => {
+            const likedSongs = (songs || []).filter(s => s && s.id && likedSongIds.includes(s.id));
+            if (likedSongs.length > 0) {
+                isShuffle = true;
+                window.isShuffle = isShuffle;
+                updateShuffleUI();
+                const shuffled = fisherYatesShuffle([...likedSongs]);
+                playSongFromContext(0, shuffled);
+            }
+        });
+    }
+
+    const likedBackBtn = document.getElementById('liked-back-btn');
+    if (likedBackBtn) {
+        likedBackBtn.onclick = () => closePlaylistView(false);
+    }
 
     if (typeof lucide !== 'undefined') lucide.createIcons();
 }
@@ -3098,13 +3162,11 @@ function renderAlbumDetailView(group) {
         shuffleBtn.replaceWith(newShuffleBtn);
         newShuffleBtn.addEventListener('click', () => {
             if (sortedTracks.length > 0) {
-                if (!isShuffle) {
-                    isShuffle = true;
-                    window.isShuffle = isShuffle;
-                    updateShuffleUI();
-                }
-                const randomStartIndex = Math.floor(Math.random() * sortedTracks.length);
-                playSongFromContext(randomStartIndex, sortedTracks);
+                isShuffle = true;
+                window.isShuffle = isShuffle;
+                updateShuffleUI();
+                const shuffled = fisherYatesShuffle([...sortedTracks]);
+                playSongFromContext(0, shuffled);
             }
         });
     }
@@ -3256,6 +3318,29 @@ function renderPlaylistView(playlistId) {
         newPlayBtn.addEventListener('click', () => {
             playPlaylist(playlistId);
         });
+    }
+
+    const playlistShuffleBtn = document.getElementById('playlist-shuffle-btn');
+    if (playlistShuffleBtn) {
+        const newShuffleBtn = playlistShuffleBtn.cloneNode(true);
+        playlistShuffleBtn.replaceWith(newShuffleBtn);
+        newShuffleBtn.addEventListener('click', () => {
+            const pl = playlists[playlistId];
+            if (!pl || !pl.songs || pl.songs.length === 0) return;
+            const playlistSongs = (songs || []).filter(s => s && pl.songs.includes(s.id));
+            if (playlistSongs.length > 0) {
+                isShuffle = true;
+                window.isShuffle = isShuffle;
+                updateShuffleUI();
+                const shuffled = fisherYatesShuffle([...playlistSongs]);
+                playSongFromContext(0, shuffled);
+            }
+        });
+    }
+
+    const plBackBtn = document.getElementById('playlist-back-btn');
+    if (plBackBtn) {
+        plBackBtn.onclick = () => closePlaylistView(false);
     }
 
     if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -5875,6 +5960,165 @@ function initEventListeners() {
         });
     }
 
+    // Account Modal Handlers
+    function openAccountModal() {
+        const modal = document.getElementById('account-modal');
+        if (!modal) return;
+
+        if (elProfileMenu) elProfileMenu.classList.remove('open');
+        if (elProfileDropdown) elProfileDropdown.classList.remove('show');
+        closeMobileDrawer();
+
+        const nameEl = document.getElementById('account-modal-name');
+        const emailEl = document.getElementById('account-modal-email');
+        const statusEl = document.getElementById('account-modal-status');
+        const providerEl = document.getElementById('account-modal-provider');
+        const avatarEl = document.getElementById('account-modal-avatar');
+        const badgeEl = document.getElementById('account-modal-badge');
+
+        const user = (typeof window !== 'undefined' && window.MucifyAuth && window.MucifyAuth.currentUser) || null;
+
+        if (user) {
+            const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Music Fan');
+            const email = user.email || 'No email attached';
+            const photoURL = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=1db954&color=fff&bold=true`;
+            let provider = 'Firebase Auth';
+            if (user.providerData && user.providerData.length > 0) {
+                const pId = user.providerData[0]?.providerId || '';
+                if (pId.includes('google')) provider = 'Google Sign-In';
+                else if (pId.includes('microsoft')) provider = 'Microsoft Account';
+                else if (pId) provider = pId;
+            }
+
+            if (nameEl) nameEl.textContent = displayName;
+            if (emailEl) emailEl.textContent = email;
+            if (statusEl) {
+                statusEl.textContent = 'Authenticated (Active Session)';
+                statusEl.style.color = 'var(--primary-green)';
+            }
+            if (providerEl) providerEl.textContent = provider;
+            if (avatarEl) {
+                avatarEl.src = photoURL;
+                avatarEl.alt = displayName;
+            }
+            if (badgeEl) badgeEl.textContent = 'Verified User';
+            const accountLoginBtn = document.getElementById('account-modal-login-btn');
+            if (accountLoginBtn) accountLoginBtn.style.display = 'none';
+        } else {
+            if (nameEl) nameEl.textContent = 'Guest User';
+            if (emailEl) emailEl.textContent = 'Not signed in';
+            if (statusEl) {
+                statusEl.textContent = 'Guest Mode';
+                statusEl.style.color = 'var(--text-muted)';
+            }
+            if (providerEl) providerEl.textContent = 'Local Guest Session';
+            if (avatarEl) {
+                avatarEl.src = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&h=80';
+                avatarEl.alt = 'Guest User';
+            }
+            if (badgeEl) badgeEl.textContent = 'Guest';
+            const accountLoginBtn = document.getElementById('account-modal-login-btn');
+            if (accountLoginBtn) accountLoginBtn.style.display = 'inline-block';
+        }
+
+        modal.style.display = 'flex';
+        try {
+            history.pushState({ modal: 'account' }, '', '#account');
+        } catch (e) { }
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function closeAccountModal(fromPopState = false) {
+        const modal = document.getElementById('account-modal');
+        if (!modal || modal.style.display === 'none') return;
+        modal.style.display = 'none';
+        if (!fromPopState && window.history.state?.modal === 'account') {
+            try {
+                window.history.back();
+            } catch (e) { }
+        }
+    }
+    window.openAccountModal = openAccountModal;
+    window.closeAccountModal = closeAccountModal;
+
+    const profileAccountBtn = document.getElementById('profile-account-btn');
+    if (profileAccountBtn) {
+        profileAccountBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openAccountModal();
+        });
+    }
+
+    const drawerUserCard = document.getElementById('drawer-user-card');
+    if (drawerUserCard) {
+        drawerUserCard.addEventListener('click', (e) => {
+            if (e.target.closest('#mobile-drawer-logout-btn') || e.target.closest('#mobile-drawer-login-btn')) return;
+            openAccountModal();
+        });
+    }
+
+    const accountCloseBtn = document.getElementById('account-modal-close-btn');
+    if (accountCloseBtn) {
+        accountCloseBtn.addEventListener('click', () => closeAccountModal(false));
+    }
+
+    const accountDoneBtn = document.getElementById('account-modal-done-btn');
+    if (accountDoneBtn) {
+        accountDoneBtn.addEventListener('click', () => closeAccountModal(false));
+    }
+
+    const accountModal = document.getElementById('account-modal');
+    if (accountModal) {
+        accountModal.addEventListener('click', (e) => {
+            if (e.target === accountModal) closeAccountModal(false);
+        });
+    }
+
+    const accountLoginBtn = document.getElementById('account-modal-login-btn');
+    if (accountLoginBtn) {
+        accountLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            closeAccountModal(false);
+            if (typeof window.openAuthGateway === 'function') {
+                window.openAuthGateway();
+            } else if (typeof window.MucifyAuth?.openAuthGateway === 'function') {
+                window.MucifyAuth.openAuthGateway();
+            }
+        });
+    }
+
+    const loginNavBtn = document.getElementById('login-nav-btn');
+    if (loginNavBtn) {
+        loginNavBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (elProfileMenu) elProfileMenu.classList.remove('open');
+            if (elProfileDropdown) elProfileDropdown.classList.remove('show');
+            if (typeof window.openAuthGateway === 'function') {
+                window.openAuthGateway();
+            } else if (typeof window.MucifyAuth?.openAuthGateway === 'function') {
+                window.MucifyAuth.openAuthGateway();
+            }
+        });
+    }
+
+    const drawerLoginBtn = document.getElementById('mobile-drawer-login-btn');
+    if (drawerLoginBtn) {
+        drawerLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            closeMobileDrawer();
+            if (typeof window.openAuthGateway === 'function') {
+                window.openAuthGateway();
+            } else if (typeof window.MucifyAuth?.openAuthGateway === 'function') {
+                window.MucifyAuth.openAuthGateway();
+            }
+        });
+    }
+
     window.addEventListener('click', () => {
         if (elProfileMenu) elProfileMenu.classList.remove('open');
         if (elProfileDropdown) elProfileDropdown.classList.remove('show');
@@ -6976,11 +7220,27 @@ function initPwaAndMobileApp() {
 
     // 7. Native Mobile Hardware & Gesture "Back" Navigation handling
     window.addEventListener('popstate', (e) => {
+        const accountModal = document.getElementById('account-modal');
         const fullPlayer = document.getElementById('mobile-full-player');
         const drawer = document.getElementById('mobile-drawer');
         const actionSheet = document.getElementById('mobile-action-sheet');
         const addSongsModal = document.getElementById('queue-add-modal') || document.getElementById('queue-add-songs-modal');
 
+        const authScreen = document.getElementById('auth-screen');
+        if (authScreen && authScreen.style.display !== 'none' && !authScreen.classList.contains('hidden') && (document.body.classList.contains('authenticated') || document.body.classList.contains('guest-mode'))) {
+            if (typeof window.closeAuthGateway === 'function') {
+                window.closeAuthGateway(true);
+            } else {
+                authScreen.classList.add('hidden');
+                authScreen.style.display = 'none';
+            }
+            return;
+        }
+
+        if (accountModal && accountModal.style.display !== 'none') {
+            closeAccountModal(true);
+            return;
+        }
         if (actionSheet && actionSheet.classList.contains('open')) {
             closeMobileActionSheet();
             return;
@@ -7007,6 +7267,12 @@ function initPwaAndMobileApp() {
             closeAlbumDetail(true);
             return;
         }
+
+        // 6. Cleanly close Playlist view on mobile back button / swipe back gesture
+        if (currentView === 'playlist' || currentView === 'liked') {
+            closePlaylistView(true);
+            return;
+        }
     });
 
     // 8. Capacitor Android Hardware Back Button Integration
@@ -7014,6 +7280,22 @@ function initPwaAndMobileApp() {
         const CapApp = window.Capacitor?.Plugins?.App;
         if (CapApp && typeof CapApp.addListener === 'function') {
             CapApp.addListener('backButton', ({ canGoBack }) => {
+                const authScreen = document.getElementById('auth-screen');
+                if (authScreen && authScreen.style.display !== 'none' && !authScreen.classList.contains('hidden') && (document.body.classList.contains('authenticated') || document.body.classList.contains('guest-mode'))) {
+                    if (typeof window.closeAuthGateway === 'function') {
+                        window.closeAuthGateway(false);
+                    } else {
+                        authScreen.classList.add('hidden');
+                        authScreen.style.display = 'none';
+                    }
+                    return;
+                }
+
+                const accountModal = document.getElementById('account-modal');
+                if (accountModal && accountModal.style.display !== 'none') {
+                    closeAccountModal(false);
+                    return;
+                }
                 const actionSheet = document.getElementById('mobile-action-sheet');
                 if (actionSheet && actionSheet.classList.contains('open')) {
                     closeMobileActionSheet();
@@ -7031,6 +7313,10 @@ function initPwaAndMobileApp() {
                 }
                 if (selectedAlbumGroup) {
                     closeAlbumDetail(true);
+                    return;
+                }
+                if (currentView === 'playlist' || currentView === 'liked') {
+                    closePlaylistView(false);
                     return;
                 }
                 if (canGoBack) {
