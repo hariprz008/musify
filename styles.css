@@ -911,10 +911,58 @@ h1 {
 
 /* Playlist Action Bar */
 .playlist-action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     padding: 24px 32px;
     position: relative;
     z-index: 2;
     background-color: rgba(18, 18, 18, 0.2);
+}
+
+.playlist-actions-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.playlist-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.playlist-detail-nav {
+    padding: 16px 32px 0 32px;
+    position: relative;
+    z-index: 5;
+}
+
+.playlist-shuffle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.playlist-shuffle-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.03);
+}
+
+.playlist-shuffle-btn.active {
+    border-color: var(--primary-green) !important;
+    color: var(--primary-green) !important;
+    background: rgba(29, 185, 84, 0.12) !important;
 }
 
 .playlist-play-btn {
@@ -2382,9 +2430,11 @@ h1 {
         position: fixed !important;
         left: 8px !important;
         right: 8px !important;
-        bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(56px + 8px + env(safe-area-inset-bottom, 0px)) !important;
         height: 56px !important;
-        border-radius: 10px !important;
+        border-radius: 8px !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
         background: rgba(24, 24, 28, 0.96) !important;
         backdrop-filter: blur(24px) !important;
         -webkit-backdrop-filter: blur(24px) !important;
@@ -2398,31 +2448,38 @@ h1 {
         grid-area: unset !important;
     }
 
-    /* Mini-player thin progress track on top */
+    /* Mini-player slim 2px progress bar flush along bottom edge */
     .player-controls-container .progress-bar-wrapper {
         position: absolute !important;
-        top: 0 !important;
+        bottom: 0 !important;
+        top: auto !important;
         left: 0 !important;
         right: 0 !important;
-        height: 2.5px !important;
+        width: 100% !important;
+        height: 2px !important;
         padding: 0 !important;
         margin: 0 !important;
+        pointer-events: none !important;
+        overflow: hidden !important;
     }
 
     .player-controls-container .progress-bar-wrapper .time-stamp,
-    .player-controls-container .progress-bar-wrapper .progress-thumb {
+    .player-controls-container .progress-bar-wrapper .progress-thumb,
+    .player-controls-container .progress-bar-wrapper .seek-bar-input {
         display: none !important;
     }
 
     .player-controls-container .progress-track {
-        height: 2.5px !important;
-        border-radius: 10px 10px 0 0 !important;
-        background: rgba(255, 255, 255, 0.12) !important;
+        height: 2px !important;
+        border-radius: 0 !important;
+        background: rgba(255, 255, 255, 0.15) !important;
+        width: 100% !important;
     }
 
     .player-controls-container .progress-fill {
+        height: 2px !important;
         background: var(--primary-green) !important;
-        box-shadow: 0 0 8px var(--primary-green) !important;
+        box-shadow: 0 0 6px var(--primary-green) !important;
     }
 
     .player-track-info {
@@ -2645,7 +2702,24 @@ h1 {
         padding: 14px 16px !important;
         display: flex !important;
         align-items: center !important;
+        justify-content: space-between !important;
         gap: 12px !important;
+    }
+
+    .playlist-actions-left {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+    }
+
+    .playlist-actions-right {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+    }
+
+    .playlist-detail-nav {
+        padding: 68px 14px 10px 14px !important;
     }
 
     .playlist-play-btn {
@@ -2880,87 +2954,103 @@ h1 {
 
     .album-detail-actions {
         padding: 12px 14px !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
         gap: 12px !important;
+        flex-wrap: wrap !important;
     }
 
     .album-actions-left {
-        justify-content: space-between !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
     }
 
     .album-actions-right {
-        width: 100% !important;
-        justify-content: space-between !important;
-    }
-
-    /* Views: Queue View */
-    #queue-view {
-        padding: 68px 14px 140px 14px !important;
-    }
-
-    .queue-header {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 14px !important;
-    }
-
-    .queue-header-actions {
-        width: 100% !important;
         display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 8px !important;
+        align-items: center !important;
+        gap: 12px !important;
+        margin-left: auto !important;
     }
 
-    .queue-header-btn {
-        flex: 1 1 calc(50% - 8px) !important;
-        font-size: 12px !important;
-        justify-content: center !important;
-        padding: 8px 12px !important;
+    .album-sort-control {
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
     }
 
-    .queue-order-btn {
-        padding: 4px 6px !important;
-        font-size: 11px !important;
-    }
+    justify-content: space-between !important;
+}
 
-    /* Views: Search View */
-    .search-top-layout {
-        grid-template-columns: 1fr !important;
-        gap: 16px !important;
-    }
+/* Views: Queue View */
+#queue-view {
+    padding: 68px 14px 140px 14px !important;
+}
 
-    .top-result-card {
-        min-height: 160px !important;
-        padding: 16px !important;
-    }
+.queue-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+}
 
-    .top-result-title {
-        font-size: 22px !important;
-    }
+.queue-header-actions {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+}
 
-    /* Modals Responsive */
-    #playlist-modal>div {
-        width: 92% !important;
-        padding: 18px !important;
-    }
+.queue-header-btn {
+    flex: 1 1 calc(50% - 8px) !important;
+    font-size: 12px !important;
+    justify-content: center !important;
+    padding: 8px 12px !important;
+}
 
-    #queue-add-modal>div {
-        width: 94% !important;
-        padding: 18px !important;
-        max-height: 85vh !important;
-    }
+.queue-order-btn {
+    padding: 4px 6px !important;
+    font-size: 11px !important;
+}
 
-    /* Right Sidebar Panel on Mobile (Slide-in Drawer) */
-    .now-playing-panel {
-        position: fixed !important;
-        top: 0 !important;
-        right: 0 !important;
-        bottom: 0 !important;
-        width: min(320px, 86vw) !important;
-        z-index: 3500 !important;
-        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8) !important;
-    }
+/* Views: Search View */
+.search-top-layout {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+}
+
+.top-result-card {
+    min-height: 160px !important;
+    padding: 16px !important;
+}
+
+.top-result-title {
+    font-size: 22px !important;
+}
+
+/* Modals Responsive */
+#playlist-modal>div {
+    width: 92% !important;
+    padding: 18px !important;
+}
+
+#queue-add-modal>div {
+    width: 94% !important;
+    padding: 18px !important;
+    max-height: 85vh !important;
+}
+
+/* Right Sidebar Panel on Mobile (Slide-in Drawer) */
+.now-playing-panel {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: min(320px, 86vw) !important;
+    z-index: 3500 !important;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8) !important;
+}
 }
 
 /* Extra Small Phones (<= 380px) */
@@ -5861,6 +5951,7 @@ body.guest-mode .app-container,
 }
 
 .auth-card {
+    position: relative;
     background: rgba(24, 24, 24, 0.88);
     backdrop-filter: blur(28px);
     -webkit-backdrop-filter: blur(28px);
@@ -5875,6 +5966,11 @@ body.guest-mode .app-container,
     align-items: center;
     text-align: center;
     animation: authCardEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auth-screen-close-btn:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #fff !important;
 }
 
 @keyframes authCardEnter {
@@ -6455,5 +6551,351 @@ body.guest-mode .app-container,
         visibility: visible !important;
         pointer-events: auto !important;
         transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   Account Details Modal
+   ========================================================================== */
+.account-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100dvh;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.account-modal-card {
+    background: #18181c;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: accountModalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes accountModalPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(12px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.account-modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.account-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.account-avatar-wrapper {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--primary-green);
+    background: #242428;
+}
+
+.account-modal-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.account-modal-title {
+    font-family: var(--font-secondary);
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 4px 0;
+}
+
+.account-modal-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary-green);
+    background: rgba(29, 185, 84, 0.12);
+    padding: 2px 8px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.account-modal-close-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.account-modal-close-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.account-modal-body {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.account-info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.account-info-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.account-info-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    word-break: break-all;
+}
+
+.account-modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.account-modal-done-btn {
+    background: var(--primary-green);
+    color: #000;
+    border: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 28px;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.account-modal-done-btn:hover {
+    transform: scale(1.03);
+    background: #1ed760;
+}
+
+/* ==========================================================================
+   Spotify-Style Fixed-Ratio Compact Mini-Player (@media max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+
+    .player-bar,
+    body.pwa-standalone .player-bar {
+        position: fixed !important;
+        left: 8px !important;
+        right: 8px !important;
+        bottom: calc(56px + 8px + env(safe-area-inset-bottom, 0px)) !important;
+        height: 56px !important;
+        border-radius: 8px !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        padding: 0 10px 0 8px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        background: rgba(24, 24, 28, 0.96) !important;
+        backdrop-filter: blur(24px) !important;
+        -webkit-backdrop-filter: blur(24px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75) !important;
+        z-index: 1000 !important;
+        grid-area: unset !important;
+    }
+
+    /* Square 1:1 Album Artwork */
+    .current-track-art {
+        width: 40px !important;
+        height: 40px !important;
+        aspect-ratio: 1 / 1 !important;
+        border-radius: 4px !important;
+        flex-shrink: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .current-track-art img,
+    #player-art {
+        width: 40px !important;
+        height: 40px !important;
+        aspect-ratio: 1 / 1 !important;
+        object-fit: cover !important;
+        border-radius: 4px !important;
+        flex-shrink: 0 !important;
+        display: block !important;
+    }
+
+    /* Middle Track Info Container with single-line ellipsis truncation */
+    .player-track-info {
+        flex: 1 !important;
+        min-width: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        cursor: pointer !important;
+        -webkit-tap-highlight-color: transparent !important;
+        overflow: hidden !important;
+    }
+
+    .current-track-meta {
+        flex: 1 !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .track-title-container {
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .track-name,
+    #player-title {
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        display: block !important;
+        line-height: 1.3 !important;
+    }
+
+    .track-artist,
+    #player-artist {
+        display: block !important;
+        font-size: 11px !important;
+        color: var(--text-muted) !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        line-height: 1.3 !important;
+    }
+
+    /* Right-side Controls */
+    .player-controls-container {
+        width: auto !important;
+        flex: 0 0 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+    }
+
+    .playback-controls {
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        flex-shrink: 0 !important;
+    }
+
+    #btn-play-pause {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        min-height: 38px !important;
+        border-radius: 50% !important;
+        flex-shrink: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    #btn-next {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        min-height: 34px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+    }
+
+    .track-like-btn {
+        padding: 8px !important;
+        flex-shrink: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    /* Slim 2px Progress Bar anchored flush along bottom edge */
+    .player-controls-container .progress-bar-wrapper {
+        position: absolute !important;
+        bottom: 0 !important;
+        top: auto !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        height: 2px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        pointer-events: none !important;
+        overflow: hidden !important;
+    }
+
+    .player-controls-container .progress-track {
+        height: 2px !important;
+        border-radius: 0 !important;
+        background: rgba(255, 255, 255, 0.15) !important;
+        width: 100% !important;
+    }
+
+    .player-controls-container .progress-fill {
+        height: 2px !important;
+        background: var(--primary-green) !important;
+        box-shadow: 0 0 6px var(--primary-green) !important;
+    }
+
+    .player-controls-container .progress-bar-wrapper .time-stamp,
+    .player-controls-container .progress-bar-wrapper .progress-thumb,
+    .player-controls-container .progress-bar-wrapper .seek-bar-input {
+        display: none !important;
     }
 }
