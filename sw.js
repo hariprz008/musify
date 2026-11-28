@@ -4,7 +4,7 @@
  * Uses a Network-First strategy for HTML, CSS, and JS to ensure installed PWA updates immediately.
  */
 
-const CACHE_NAME = 'mucify-cache-v3.3.0';
+const CACHE_NAME = 'mucify-cache-v3.4.0';
 
 const PRECACHE_ASSETS = [
     './',
