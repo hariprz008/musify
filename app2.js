@@ -1588,6 +1588,26 @@ function syncMobileFullPlayer(song) {
 
 function navigate(viewName, addToHistory = true, playlistId = null) {
     if (!viewName) return;
+
+    // Automatically close album detail view if currently open on any navigation tab switch
+    if (selectedAlbumGroup) {
+        selectedAlbumGroup = null;
+        const detailContainer = document.getElementById('album-detail-container');
+        if (detailContainer) {
+            detailContainer.classList.remove('active');
+            detailContainer.style.display = 'none';
+        }
+        const overviewContainer = document.getElementById('albums-overview-container');
+        if (overviewContainer && viewName === 'albums') {
+            overviewContainer.style.display = 'block';
+        }
+        if (window.history.state?.view === 'album') {
+            try {
+                window.history.replaceState({ view: viewName }, '', window.location.pathname);
+            } catch (e) { }
+        }
+    }
+
     document.querySelectorAll('.content-view').forEach(view => {
         if (view) view.style.display = 'none';
     });
@@ -1603,7 +1623,7 @@ function navigate(viewName, addToHistory = true, playlistId = null) {
     activePlaylistId = playlistId;
     if (elHeaderSearchBar) elHeaderSearchBar.style.display = 'none';
 
-    // Synchronize active highlights across navigation components (sidebar, drawer)
+    // Synchronize active highlights across navigation components (sidebar, drawer, mobile bottom nav)
     document.querySelectorAll(`[data-view="${viewName}"]`).forEach(el => {
         el?.classList?.add('active');
     });
@@ -1658,6 +1678,16 @@ function navigate(viewName, addToHistory = true, playlistId = null) {
         const queueView = document.getElementById('queue-view');
         if (queueView) queueView.style.display = 'block';
         renderQueueView();
+    }
+
+    // Trigger subtle fade + upward lift animation on mobile tab switch
+    const targetView = document.getElementById(`${viewName}-view`) ||
+        (viewName === 'all-songs' ? document.getElementById('all-songs-view') : null) ||
+        (viewName === 'liked' ? document.getElementById('liked-songs-view') : null);
+    if (targetView) {
+        targetView.classList.remove('tab-switch-enter');
+        void targetView.offsetWidth; // Force reflow to restart CSS animation cleanly
+        targetView.classList.add('tab-switch-enter');
     }
 
     const btnQueue = document.getElementById('btn-queue');
@@ -2827,6 +2857,49 @@ function sortAlbumTracks(trackList, sortBy) {
     return list;
 }
 
+function openAlbumDetail(group, pushHistory = true) {
+    if (!group) return;
+    selectedAlbumGroup = group;
+    albumTracksSortBy = 'default';
+    const trackSortSelect = document.getElementById('album-tracks-sort');
+    if (trackSortSelect) trackSortSelect.value = 'default';
+
+    if (pushHistory) {
+        try {
+            const albumName = group.name || group.title || 'Album';
+            const albumKey = group.key || albumName;
+            history.pushState(
+                { view: 'album', album: albumName, albumKey: albumKey },
+                '',
+                '#album-' + encodeURIComponent(albumKey)
+            );
+        } catch (e) {
+            console.warn('[History] pushState failed:', e);
+        }
+    }
+
+    renderAlbumsView();
+    if (elScrollContainer) elScrollContainer.scrollTop = 0;
+}
+
+function closeAlbumDetail(fromPopState = false) {
+    if (!selectedAlbumGroup) return;
+
+    // If closed by user button tap (not popstate) and current history state is 'album', go back in history
+    if (!fromPopState && window.history.state?.view === 'album') {
+        try {
+            window.history.back();
+            return;
+        } catch (e) {
+            console.warn('[History] history.back() failed, falling back to manual close:', e);
+        }
+    }
+
+    selectedAlbumGroup = null;
+    renderAlbumsView();
+    if (elScrollContainer) elScrollContainer.scrollTop = 0;
+}
+
 function renderAlbumsView(resetDetail = false) {
     if (resetDetail) {
         selectedAlbumGroup = null;
@@ -2844,13 +2917,31 @@ function renderAlbumsView(resetDetail = false) {
     }
 
     if (selectedAlbumGroup) {
-        if (overviewContainer) overviewContainer.style.display = 'none';
-        if (detailContainer) detailContainer.style.display = 'block';
+        if (detailContainer) {
+            detailContainer.style.display = 'block';
+            requestAnimationFrame(() => {
+                detailContainer.classList.add('active');
+            });
+        }
+        if (overviewContainer && window.innerWidth > 768) {
+            overviewContainer.style.display = 'none';
+        }
         renderAlbumDetailView(selectedAlbumGroup);
         return;
     }
 
-    if (detailContainer) detailContainer.style.display = 'none';
+    if (detailContainer) {
+        detailContainer.classList.remove('active');
+        if (window.innerWidth > 768) {
+            detailContainer.style.display = 'none';
+        } else {
+            setTimeout(() => {
+                if (!selectedAlbumGroup && detailContainer) {
+                    detailContainer.style.display = 'none';
+                }
+            }, 320);
+        }
+    }
     if (overviewContainer) overviewContainer.style.display = 'block';
 
     const optDirectors = document.getElementById('album-opt-directors');
@@ -2937,12 +3028,7 @@ function renderAlbumsView(resetDetail = false) {
                     playSongFromContext(0, group.songs);
                 }
             } else {
-                selectedAlbumGroup = group;
-                albumTracksSortBy = 'default';
-                const trackSortSelect = document.getElementById('album-tracks-sort');
-                if (trackSortSelect) trackSortSelect.value = 'default';
-                renderAlbumsView();
-                if (elScrollContainer) elScrollContainer.scrollTop = 0;
+                openAlbumDetail(group, true);
             }
         });
 
@@ -4689,8 +4775,7 @@ function openMobileActionSheetForSong(songId, context = null) {
                 const movies = getAlbumsGroupedByMovies();
                 const matched = movies.find(m => m.name.toLowerCase() === song.album.toLowerCase());
                 if (matched) {
-                    selectedAlbumGroup = matched;
-                    renderAlbumsView();
+                    openAlbumDetail(matched, true);
                 }
             }, 60);
         };
@@ -6218,9 +6303,7 @@ function initEventListeners() {
     if (albumBackBtn) {
         albumBackBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            selectedAlbumGroup = null;
-            renderAlbumsView();
-            if (elScrollContainer) elScrollContainer.scrollTop = 0;
+            closeAlbumDetail(false);
         });
     }
 
@@ -6918,7 +7001,65 @@ function initPwaAndMobileApp() {
             closeInstallModal();
             return;
         }
+
+        // 5. Cleanly close Album detail view on mobile back button / swipe back gesture
+        if (selectedAlbumGroup) {
+            closeAlbumDetail(true);
+            return;
+        }
     });
+
+    // 8. Capacitor Android Hardware Back Button Integration
+    try {
+        const CapApp = window.Capacitor?.Plugins?.App;
+        if (CapApp && typeof CapApp.addListener === 'function') {
+            CapApp.addListener('backButton', ({ canGoBack }) => {
+                const actionSheet = document.getElementById('mobile-action-sheet');
+                if (actionSheet && actionSheet.classList.contains('open')) {
+                    closeMobileActionSheet();
+                    return;
+                }
+                const fullPlayer = document.getElementById('mobile-full-player');
+                if (fullPlayer && fullPlayer.classList.contains('open')) {
+                    closeMobileFullPlayer();
+                    return;
+                }
+                const drawer = document.getElementById('mobile-drawer');
+                if (drawer && drawer.classList.contains('open')) {
+                    closeMobileDrawer();
+                    return;
+                }
+                if (selectedAlbumGroup) {
+                    closeAlbumDetail(true);
+                    return;
+                }
+                if (canGoBack) {
+                    window.history.back();
+                } else {
+                    CapApp.exitApp?.();
+                }
+            });
+        }
+    } catch (err) {
+        console.warn('[Capacitor] App plugin backButton listener error:', err);
+    }
+
+    // 9. Mobile Bottom Navigation Bar Item Clicks
+    document.querySelectorAll('.mobile-bottom-nav-item[data-view]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const view = btn.getAttribute('data-view');
+            if (view) {
+                navigate(view);
+                if (typeof triggerHaptic === 'function') triggerHaptic('light');
+            }
+        });
+    });
+
+    // Refresh icons for dynamic or mobile navigation elements
+    if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+    }
 }
 
 // ============================================================================
