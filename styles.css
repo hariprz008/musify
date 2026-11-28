@@ -86,11 +86,11 @@ a {
 .app-container {
     display: grid;
     grid-template-columns: var(--sidebar-width) 1fr;
-    grid-template-rows: calc(100vh - var(--player-height)) var(--player-height);
+    grid-template-rows: calc(100dvh - var(--player-height)) var(--player-height);
     grid-template-areas:
         "sidebar main"
         "player player";
-    height: 100vh;
+    height: 100dvh;
     width: 100vw;
 }
 
@@ -1749,7 +1749,6 @@ h1 {
     top: 0;
     left: 0;
     width: 100vw;
-    height: 100vh;
     height: 100dvh;
     background-color: rgba(0, 0, 0, 0.75);
     backdrop-filter: blur(8px);
@@ -1851,7 +1850,6 @@ h1 {
     right: 0;
     bottom: 0;
     width: 100vw;
-    height: 100vh;
     height: 100dvh;
     background: #121212;
     z-index: 4000;
@@ -2276,7 +2274,6 @@ h1 {
         grid-template-rows: 1fr;
         grid-template-areas: "main";
         height: 100dvh;
-        height: 100vh;
         width: 100%;
         overflow-x: hidden;
     }
@@ -4195,7 +4192,6 @@ h1 {
     right: 0;
     bottom: 0;
     width: 100vw;
-    height: 100vh;
     height: 100dvh;
     background: rgba(0, 0, 0, 0.78);
     backdrop-filter: blur(12px);
@@ -5823,7 +5819,6 @@ body.pwa-standalone .mobile-full-player {
     top: 0;
     left: 0;
     width: 100vw;
-    height: 100vh;
     height: 100dvh;
     z-index: 100000;
     background: radial-gradient(circle at 50% 25%, rgba(29, 185, 84, 0.16) 0%, rgba(18, 18, 18, 0.96) 65%, #080808 100%);
@@ -6232,10 +6227,12 @@ body.guest-mode .app-container,
    MOBILE BOTTOM NAVIGATION, ALBUM SLIDE & GESTURE NAVIGATION (<= 768px)
    ========================================================================== */
 @media (max-width: 768px) {
+
     /* Hide Desktop Sidebar & Top Navigation Arrows safely via CSS (HTML preserved) */
     .sidebar {
         display: none !important;
     }
+
     .nav-arrows {
         display: none !important;
     }
@@ -6315,7 +6312,8 @@ body.guest-mode .app-container,
     }
 
     /* Floating Mini-Player Bar positioned directly above bottom navigation bar */
-    .player-bar {
+    .player-bar,
+    body.pwa-standalone .player-bar {
         bottom: calc(56px + 8px + env(safe-area-inset-bottom, 0px)) !important;
         z-index: 1000 !important;
     }
@@ -6340,7 +6338,6 @@ body.guest-mode .app-container,
         bottom: 0 !important;
         width: 100vw !important;
         height: 100dvh !important;
-        height: 100vh !important;
         background: #121212 !important;
         z-index: 80 !important;
         overflow-y: auto !important;
@@ -6351,8 +6348,8 @@ body.guest-mode .app-container,
         pointer-events: none !important;
         will-change: transform, opacity !important;
         transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1),
-                    opacity 320ms cubic-bezier(0.32, 0.72, 0, 1),
-                    visibility 320ms cubic-bezier(0.32, 0.72, 0, 1) !important;
+            opacity 320ms cubic-bezier(0.32, 0.72, 0, 1),
+            visibility 320ms cubic-bezier(0.32, 0.72, 0, 1) !important;
         padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;
         box-sizing: border-box !important;
     }
@@ -6437,6 +6434,7 @@ body.guest-mode .app-container,
         opacity: 0;
         transform: translate3d(0, 12px, 0);
     }
+
     100% {
         opacity: 1;
         transform: translate3d(0, 0, 0);
@@ -6447,6 +6445,7 @@ body.guest-mode .app-container,
     .mobile-bottom-nav {
         display: none !important;
     }
+
     #album-detail-container {
         position: static !important;
         width: 100% !important;

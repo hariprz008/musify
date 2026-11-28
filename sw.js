@@ -1,14 +1,16 @@
 /*
  * Mucify Service Worker (sw.js)
  * Provides offline caching, instant app launching, and Background Sync API support.
+ * Uses a Network-First strategy for HTML, CSS, and JS to ensure installed PWA updates immediately.
  */
 
-const CACHE_NAME = 'mucify-cache-v2.0.0';
+const CACHE_NAME = 'mucify-cache-v3.0.0';
 
 const PRECACHE_ASSETS = [
     './',
     './index.html',
     './styles.css',
+    './songs.js',
     './app2.js',
     './state-sync.js',
     './firebase-auth.js',
@@ -29,20 +31,23 @@ const SYNC_STORE_NAME = 'pending_requests';
 const SYNC_TAG_NAME = 'sync-pending-requests';
 
 // ============================================================================
-// 1. Install Event: Precache core shell assets
+// 1. Install Event: Precache core shell assets & Skip Waiting immediately
 // ============================================================================
 self.addEventListener('install', (event) => {
+    self.skipWaiting();
     event.waitUntil(
         caches.open(CACHE_NAME).then((cache) => {
-            return cache.addAll(PRECACHE_ASSETS).catch((err) => {
-                console.warn('[SW] Precache asset fetch warning:', err);
-            });
-        }).then(() => self.skipWaiting())
+            return Promise.allSettled(
+                PRECACHE_ASSETS.map((asset) => cache.add(asset))
+            );
+        }).catch((err) => {
+            console.warn('[SW] Precache asset fetch warning:', err);
+        })
     );
 });
 
 // ============================================================================
-// 2. Activate Event: Clean up outdated caches & claim clients
+// 2. Activate Event: Clean up outdated caches & claim clients immediately
 // ============================================================================
 self.addEventListener('activate', (event) => {
     event.waitUntil(
@@ -66,13 +71,23 @@ self.addEventListener('fetch', (event) => {
     const request = event.request;
     const url = new URL(request.url);
 
-    // 1. Audio and Range requests: bypass cache to preserve native streaming
-    if (request.headers.get('range') ||
-        url.pathname.endsWith('.mp3') ||
-        url.pathname.endsWith('.m4a') ||
-        url.pathname.endsWith('.wav') ||
+    // 1. Audio and Range requests: bypass cache completely to preserve native streaming
+    // and prevent browser memory buffer exhaustion on large cloud audio streams (e.g. Cloudinary)
+    const isRangeRequest = request.headers.has('range') || Boolean(request.headers.get('range'));
+    const isAudioDestination = request.destination === 'audio' || request.destination === 'video';
+    const isAudioFile = /\.(mp3|m4a|wav|ogg|aac|flac|webm|opus)($|\?)/i.test(url.pathname) ||
+        /\.(mp3|m4a|wav|ogg|aac|flac|webm|opus)/i.test(request.url);
+    const isCloudAudioHost = url.hostname.includes('cloudinary.com') ||
+        url.hostname.includes('res.cloudinary.com') ||
+        url.pathname.includes('/video/upload/') ||
         url.pathname.includes('/songs/') ||
-        url.hostname.includes('cloudinary.com')) {
+        url.pathname.includes('/audio/');
+
+    if (isRangeRequest || isAudioDestination || isAudioFile || isCloudAudioHost) {
+        // Explicitly return without calling event.respondWith()!
+        // This instructs the browser to handle the request natively through its HTTP/206
+        // streaming pipeline directly from the network, preventing memory buffer crashes
+        // and socket starvation after playing multiple consecutive songs.
         return;
     }
 
@@ -81,8 +96,31 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // 2. Navigation requests (HTML documents): Network-first with cache fallback
-    if (request.mode === 'navigate') {
+    // Bypass Firebase Authentication live service calls
+    const isAuthApi = url.hostname.includes('identitytoolkit.googleapis.com') ||
+        url.hostname.includes('securetoken.googleapis.com') ||
+        url.hostname.includes('firebaseinstallations.googleapis.com');
+    if (isAuthApi) {
+        return;
+    }
+
+    // 2. HTML, CSS, and JS files: NETWORK-FIRST strategy
+    // Always pulls latest UI updates and scripts; falls back to cache offline
+    const isHtml = request.mode === 'navigate' ||
+        request.destination === 'document' ||
+        url.pathname.endsWith('.html') ||
+        url.pathname === '/' ||
+        url.pathname.endsWith('/');
+
+    const isCss = request.destination === 'style' ||
+        /\.css($|\?)/i.test(url.pathname) ||
+        /\.css($|\?)/i.test(request.url);
+
+    const isJs = request.destination === 'script' ||
+        /\.js($|\?)/i.test(url.pathname) ||
+        /\.js($|\?)/i.test(request.url);
+
+    if (isHtml || isCss || isJs) {
         event.respondWith(
             fetch(request)
                 .then((networkResponse) => {
@@ -93,25 +131,41 @@ self.addEventListener('fetch', (event) => {
                     return networkResponse;
                 })
                 .catch(() => {
-                    return caches.match('./index.html') || caches.match(request);
+                    return caches.match(request, { ignoreSearch: true }).then((cachedResponse) => {
+                        if (cachedResponse) {
+                            return cachedResponse;
+                        }
+                        if (isHtml) {
+                            return caches.match('./index.html') || caches.match('./');
+                        }
+                    });
                 })
         );
         return;
     }
 
-    // 3. Static assets (JS, CSS, fonts, images, icons): Stale-while-revalidate
+    // 3. Static assets (fonts, images, icons): Stale-while-revalidate
     if (request.method === 'GET' && (
         url.origin === self.location.origin ||
         url.hostname.includes('fonts.googleapis.com') ||
         url.hostname.includes('fonts.gstatic.com') ||
         url.hostname.includes('unpkg.com')
     )) {
+        // Guard: Never intercept audio or video streams in the static asset cache
+        if (request.destination === 'audio' || request.destination === 'video') {
+            return;
+        }
+
         event.respondWith(
-            caches.match(request).then((cachedResponse) => {
+            caches.match(request, { ignoreSearch: true }).then((cachedResponse) => {
                 const fetchPromise = fetch(request).then((networkResponse) => {
+                    // Only cache successful full 200 OK responses (never partial 206 or audio streams)
                     if (networkResponse && networkResponse.status === 200) {
-                        const copy = networkResponse.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+                        const contentType = networkResponse.headers.get('content-type') || '';
+                        if (!contentType.includes('audio/') && !contentType.includes('video/')) {
+                            const copy = networkResponse.clone();
+                            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+                        }
                     }
                     return networkResponse;
                 }).catch(() => cachedResponse);
