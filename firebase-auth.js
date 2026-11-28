@@ -12,6 +12,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import {
     getAuth,
     signInWithPopup,
+    signInWithRedirect,
+    getRedirectResult,
     GoogleAuthProvider,
     OAuthProvider,
     signOut,
@@ -79,6 +81,7 @@ const authErrorText = document.getElementById('auth-error-text');
 
 const btnLoginGoogle = document.getElementById('btn-login-google');
 const btnLoginMicrosoft = document.getElementById('btn-login-microsoft');
+const btnGuest = document.getElementById('btn-login-guest');
 const btnLogout = document.getElementById('logout-btn');
 const btnMobileDrawerLogout = document.getElementById('mobile-drawer-logout-btn');
 
@@ -96,6 +99,8 @@ const drawerUserEmail = document.getElementById('drawer-user-email');
 
 /**
  * Handle Sign In with Google
+ * Uses signInWithRedirect to completely prevent Cross-Origin-Opener-Policy (COOP)
+ * errors that block window.closed / window.opener communication in popups.
  */
 export async function loginWithGoogle() {
     if (isPlaceholderConfig()) {
@@ -103,35 +108,22 @@ export async function loginWithGoogle() {
         return;
     }
 
-    setButtonLoading(btnLoginGoogle, true, 'Signing in with Google...');
+    setButtonLoading(btnLoginGoogle, true, 'Connecting Google...');
     hideAuthError();
 
     try {
-        const result = await signInWithPopup(auth, googleProvider);
-        const user = result.user;
-
-        // Retrieve display name, email, and photo
-        const displayName = user.displayName || user.email.split('@')[0];
-        const email = user.email;
-
-        console.log('[Mucify Auth] ✅ Google Login Successful:', {
-            displayName: displayName,
-            email: email,
-            uid: user.uid,
-            photoURL: user.photoURL
-        });
-
-        return user;
+        console.log('[Mucify Auth] Initiating Google sign-in with redirect...');
+        await signInWithRedirect(auth, googleProvider);
     } catch (error) {
         console.error('[Mucify Auth] ❌ Google Login Error:', error);
         handleAuthError(error);
-    } finally {
         setButtonLoading(btnLoginGoogle, false, 'Sign in with Google');
     }
 }
 
 /**
  * Handle Sign In with Microsoft (Outlook / Hotmail)
+ * Uses signInWithRedirect to prevent COOP popup blocks.
  */
 export async function loginWithMicrosoft() {
     if (isPlaceholderConfig()) {
@@ -139,29 +131,15 @@ export async function loginWithMicrosoft() {
         return;
     }
 
-    setButtonLoading(btnLoginMicrosoft, true, 'Signing in with Microsoft...');
+    setButtonLoading(btnLoginMicrosoft, true, 'Connecting Microsoft...');
     hideAuthError();
 
     try {
-        const result = await signInWithPopup(auth, microsoftProvider);
-        const user = result.user;
-
-        // Retrieve display name, email, and photo
-        const displayName = user.displayName || user.email.split('@')[0];
-        const email = user.email;
-
-        console.log('[Mucify Auth] ✅ Microsoft Login Successful:', {
-            displayName: displayName,
-            email: email,
-            uid: user.uid,
-            photoURL: user.photoURL
-        });
-
-        return user;
+        console.log('[Mucify Auth] Initiating Microsoft sign-in with redirect...');
+        await signInWithRedirect(auth, microsoftProvider);
     } catch (error) {
         console.error('[Mucify Auth] ❌ Microsoft Login Error:', error);
         handleAuthError(error);
-    } finally {
         setButtonLoading(btnLoginMicrosoft, false, 'Sign in with Microsoft');
     }
 }
@@ -319,9 +297,11 @@ onAuthStateChanged(auth, (user) => {
         // 3. Grant access: Hide login screen, reveal application
         document.body.classList.remove('not-authenticated');
         document.body.classList.add('authenticated');
+        toggleAuthNavButtons(true);
 
         if (authScreen) {
             authScreen.classList.add('hidden');
+            authScreen.style.display = 'none';
         }
     } else {
         // User is NOT logged in: Lock application and present login UI
@@ -338,13 +318,27 @@ onAuthStateChanged(auth, (user) => {
 
         document.body.classList.remove('authenticated');
         document.body.classList.add('not-authenticated');
+        toggleAuthNavButtons(false);
 
         if (authButtons) authButtons.style.display = 'flex';
-        if (authScreen) {
-            authScreen.classList.remove('hidden');
-        }
+        openAuthGateway();
     }
 });
+
+export function toggleAuthNavButtons(isLoggedIn) {
+    const btnLogout = document.getElementById('logout-btn');
+    const btnLoginNav = document.getElementById('login-nav-btn');
+    const btnMobileLogout = document.getElementById('mobile-drawer-logout-btn');
+    const btnMobileLogin = document.getElementById('mobile-drawer-login-btn');
+    const btnAccountLogin = document.getElementById('account-modal-login-btn');
+
+    if (btnLogout) btnLogout.style.display = isLoggedIn ? 'flex' : 'none';
+    if (btnLoginNav) btnLoginNav.style.display = isLoggedIn ? 'none' : 'flex';
+    if (btnMobileLogout) btnMobileLogout.style.display = isLoggedIn ? 'flex' : 'none';
+    if (btnMobileLogin) btnMobileLogin.style.display = isLoggedIn ? 'none' : 'flex';
+    if (btnAccountLogin) btnAccountLogin.style.display = isLoggedIn ? 'none' : 'inline-block';
+}
+window.toggleAuthNavButtons = toggleAuthNavButtons;
 
 // ============================================================================
 // 6. UI HELPERS & EVENT LISTENERS
@@ -492,6 +486,18 @@ function checkConfigOnStartup() {
         window.lucide.createIcons();
     }
 
+    // Catch returning users from redirect login (e.g. on mobile devices)
+    getRedirectResult(auth)
+        .then((result) => {
+            if (result && result.user) {
+                console.log('[Mucify Auth] ✅ Redirect login verified for:', result.user.displayName);
+            }
+        })
+        .catch((error) => {
+            console.error('[Mucify Auth] ❌ Redirect login failed:', error);
+            handleAuthError(error);
+        });
+
     // If placeholders are still present, display friendly onboarding reminder
     if (isPlaceholderConfig()) {
         showAuthError("⚠️ Setup required: Replace the placeholder firebaseConfig keys in 'firebase-auth.js' with your project keys from Firebase Console.");
@@ -520,6 +526,26 @@ if (btnLoginMicrosoft) {
     });
 }
 
+if (btnGuest) {
+    btnGuest.addEventListener('click', (e) => {
+        e.preventDefault();
+        console.log('[Mucify Auth] User bypassed to guest mode.');
+        document.body.classList.remove('not-authenticated');
+        document.body.classList.add('authenticated');
+        document.body.classList.add('guest-mode');
+        toggleAuthNavButtons(false);
+        closeAuthGateway();
+    });
+}
+
+// Safety fallback: Ensure buttons become interactive even if auth resolution is delayed on mobile/slow networks
+setTimeout(() => {
+    if (authLoadingState && authLoadingState.style.display !== 'none' && !auth.currentUser) {
+        authLoadingState.style.display = 'none';
+        if (authButtons) authButtons.style.display = 'flex';
+    }
+}, 1800);
+
 if (btnLogout) {
     btnLogout.addEventListener('click', (e) => {
         e.preventDefault();
@@ -534,12 +560,108 @@ if (btnMobileDrawerLogout) {
     });
 }
 
+const btnLoginNav = document.getElementById('login-nav-btn');
+const btnMobileDrawerLogin = document.getElementById('mobile-drawer-login-btn');
+
+export function openAuthGateway() {
+    if (authScreen) {
+        authScreen.classList.remove('hidden');
+        authScreen.style.display = 'flex';
+        authScreen.style.opacity = '1';
+        authScreen.style.visibility = 'visible';
+        authScreen.style.pointerEvents = 'auto';
+    }
+    if (authLoadingState) authLoadingState.style.display = 'none';
+    if (authButtons) authButtons.style.display = 'flex';
+    if (authErrorBanner) authErrorBanner.style.display = 'none';
+
+    const authCloseBtn = document.getElementById('auth-screen-close-btn');
+    if (authCloseBtn) authCloseBtn.style.display = 'flex';
+
+    const drawer = document.getElementById('mobile-drawer');
+    const backdrop = document.getElementById('mobile-drawer-backdrop');
+    if (drawer) drawer.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+    const dropdown = document.getElementById('profile-dropdown-menu');
+    if (dropdown) dropdown.classList.remove('show');
+    const profileMenu = document.querySelector('.profile-menu');
+    if (profileMenu) profileMenu.classList.remove('open');
+
+    const accountModal = document.getElementById('account-modal');
+    if (accountModal) accountModal.style.display = 'none';
+
+    try {
+        if (window.history.state?.modal !== 'auth') {
+            window.history.pushState({ modal: 'auth' }, '', '#auth');
+        }
+    } catch (e) { }
+
+    if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+    }
+}
+
+export function closeAuthGateway(fromPopState = false) {
+    if (authScreen) {
+        authScreen.classList.add('hidden');
+        authScreen.style.display = 'none';
+    }
+    if (!fromPopState && window.history.state?.modal === 'auth') {
+        try {
+            window.history.back();
+        } catch (e) { }
+    }
+    if (document.body.classList.contains('not-authenticated')) {
+        document.body.classList.remove('not-authenticated');
+        document.body.classList.add('authenticated');
+        document.body.classList.add('guest-mode');
+        toggleAuthNavButtons(false);
+    }
+}
+window.openAuthGateway = openAuthGateway;
+window.closeAuthGateway = closeAuthGateway;
+
+if (btnLoginNav) {
+    btnLoginNav.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openAuthGateway();
+    });
+}
+
+if (btnMobileDrawerLogin) {
+    btnMobileDrawerLogin.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openAuthGateway();
+    });
+}
+
+const authCloseBtn = document.getElementById('auth-screen-close-btn');
+if (authCloseBtn) {
+    authCloseBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeAuthGateway();
+    });
+}
+
+if (authScreen) {
+    authScreen.addEventListener('click', (e) => {
+        if (e.target === authScreen && (document.body.classList.contains('authenticated') || document.body.classList.contains('guest-mode'))) {
+            closeAuthGateway();
+        }
+    });
+}
+
 // Expose auth & database utilities on window for debugging and interoperability
 window.MucifyAuth = {
     auth,
     loginWithGoogle,
     loginWithMicrosoft,
     logoutUser,
+    openAuthGateway,
+    closeAuthGateway,
+    toggleAuthNavButtons,
     get currentUser() {
         return auth.currentUser;
     }
