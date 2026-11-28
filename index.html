@@ -721,7 +721,7 @@
                     <div id="album-detail-container" style="display: none;">
                         <!-- Back Navigation Button -->
                         <div class="album-detail-nav">
-                            <button id="album-detail-back-btn" class="album-back-btn">
+                            <button id="album-detail-back-btn" class="album-back-btn" aria-label="Back to Albums">
                                 <i data-lucide="arrow-left" class="small-icon"></i>
                                 <span>Back to Albums</span>
                             </button>
@@ -1084,6 +1084,30 @@
                     title="Expand Full Player"><i data-lucide="chevron-up"></i></button>
             </div>
         </footer>
+
+        <!-- Mobile Bottom Navigation Bar (Mobile View Only) -->
+        <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile Navigation">
+            <button type="button" class="mobile-bottom-nav-item nav-item active" data-view="home" aria-label="Home">
+                <i data-lucide="home"></i>
+                <span>Home</span>
+            </button>
+            <button type="button" class="mobile-bottom-nav-item nav-item" data-view="search" aria-label="Search">
+                <i data-lucide="search"></i>
+                <span>Search</span>
+            </button>
+            <button type="button" class="mobile-bottom-nav-item nav-item" data-view="albums" aria-label="Albums">
+                <i data-lucide="disc-3"></i>
+                <span>Albums</span>
+            </button>
+            <button type="button" class="mobile-bottom-nav-item nav-item" data-view="library" aria-label="Library">
+                <i data-lucide="library"></i>
+                <span>Library</span>
+            </button>
+            <button type="button" class="mobile-bottom-nav-item nav-item" data-view="all-songs" aria-label="All Songs">
+                <i data-lucide="disc"></i>
+                <span>All Songs</span>
+            </button>
+        </nav>
     </div>
 
     <!-- Custom Modal for Playlist Input (Create / Rename) -->
