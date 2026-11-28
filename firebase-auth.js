@@ -99,12 +99,14 @@ const drawerUserEmail = document.getElementById('drawer-user-email');
 
 /**
  * Handle Sign In with Google
- * Uses signInWithRedirect to completely prevent Cross-Origin-Opener-Policy (COOP)
- * errors that block window.closed / window.opener communication in popups.
+ * Uses signInWithPopup for maximum reliability on GitHub Pages, mobile browsers,
+ * and PWA standalone windows without third-party cookie or redirect drop-off issues.
  */
 export async function loginWithGoogle() {
     if (isPlaceholderConfig()) {
-        showAuthError("⚠️ Please configure your real Firebase keys in firebase-auth.js before signing in.");
+        const msg = "⚠️ Please configure your real Firebase keys in firebase-auth.js before signing in.";
+        showAuthError(msg);
+        alert(msg);
         return;
     }
 
@@ -112,22 +114,36 @@ export async function loginWithGoogle() {
     hideAuthError();
 
     try {
-        console.log('[Mucify Auth] Initiating Google sign-in with redirect...');
-        await signInWithRedirect(auth, googleProvider);
+        console.log('[Mucify Auth] Initiating Google sign-in with popup...');
+        const userCredential = await signInWithPopup(auth, googleProvider);
+        console.log('[Mucify Auth] ✅ Google Sign-In Successful:', userCredential.user?.displayName, userCredential.user?.email);
+
+        // Immediate UI access while onAuthStateChanged binds Firestore
+        if (authScreen) {
+            authScreen.classList.add('hidden');
+            authScreen.style.display = 'none';
+        }
+        document.body.classList.remove('not-authenticated');
+        document.body.classList.remove('guest-mode');
+        document.body.classList.add('authenticated');
     } catch (error) {
-        console.error('[Mucify Auth] ❌ Google Login Error:', error);
+        console.error('[Mucify Auth] ❌ Google Sign-In Error:', error.code, error.message, error);
+        alert(`Google Sign-In Error:\nCode: ${error.code}\nMessage: ${error.message}`);
         handleAuthError(error);
+    } finally {
         setButtonLoading(btnLoginGoogle, false, 'Sign in with Google');
     }
 }
 
 /**
  * Handle Sign In with Microsoft (Outlook / Hotmail)
- * Uses signInWithRedirect to prevent COOP popup blocks.
+ * Uses signInWithPopup to avoid redirect storage-access blocks on GitHub Pages.
  */
 export async function loginWithMicrosoft() {
     if (isPlaceholderConfig()) {
-        showAuthError("⚠️ Please configure your real Firebase keys in firebase-auth.js before signing in.");
+        const msg = "⚠️ Please configure your real Firebase keys in firebase-auth.js before signing in.";
+        showAuthError(msg);
+        alert(msg);
         return;
     }
 
@@ -135,11 +151,23 @@ export async function loginWithMicrosoft() {
     hideAuthError();
 
     try {
-        console.log('[Mucify Auth] Initiating Microsoft sign-in with redirect...');
-        await signInWithRedirect(auth, microsoftProvider);
+        console.log('[Mucify Auth] Initiating Microsoft sign-in with popup...');
+        const userCredential = await signInWithPopup(auth, microsoftProvider);
+        console.log('[Mucify Auth] ✅ Microsoft Sign-In Successful:', userCredential.user?.displayName, userCredential.user?.email);
+
+        // Immediate UI access while onAuthStateChanged binds Firestore
+        if (authScreen) {
+            authScreen.classList.add('hidden');
+            authScreen.style.display = 'none';
+        }
+        document.body.classList.remove('not-authenticated');
+        document.body.classList.remove('guest-mode');
+        document.body.classList.add('authenticated');
     } catch (error) {
-        console.error('[Mucify Auth] ❌ Microsoft Login Error:', error);
+        console.error('[Mucify Auth] ❌ Microsoft Sign-In Error:', error.code, error.message, error);
+        alert(`Microsoft Sign-In Error:\nCode: ${error.code}\nMessage: ${error.message}`);
         handleAuthError(error);
+    } finally {
         setButtonLoading(btnLoginMicrosoft, false, 'Sign in with Microsoft');
     }
 }
@@ -296,13 +324,39 @@ onAuthStateChanged(auth, (user) => {
 
         // 3. Grant access: Hide login screen, reveal application
         document.body.classList.remove('not-authenticated');
+        document.body.classList.remove('guest-mode');
         document.body.classList.add('authenticated');
         toggleAuthNavButtons(true);
 
         if (authScreen) {
             authScreen.classList.add('hidden');
             authScreen.style.display = 'none';
+            authScreen.style.opacity = '0';
+            authScreen.style.visibility = 'hidden';
+            authScreen.style.pointerEvents = 'none';
         }
+
+        // Close any lingering modal overlays and navigation drawers
+        const accountModal = document.getElementById('account-modal');
+        if (accountModal) accountModal.style.display = 'none';
+        const drawer = document.getElementById('mobile-drawer');
+        const backdrop = document.getElementById('mobile-drawer-backdrop');
+        if (drawer) drawer.classList.remove('open');
+        if (backdrop) backdrop.classList.remove('open');
+        const dropdown = document.getElementById('profile-dropdown-menu');
+        if (dropdown) dropdown.classList.remove('show');
+        const profileMenu = document.querySelector('.profile-menu');
+        if (profileMenu) profileMenu.classList.remove('open');
+
+        // Clean up #auth URL hash if present
+        if (window.location.hash === '#auth') {
+            try {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            } catch (e) { }
+        }
+
+        setButtonLoading(btnLoginGoogle, false, 'Sign in with Google');
+        setButtonLoading(btnLoginMicrosoft, false, 'Sign in with Microsoft');
     } else {
         // User is NOT logged in: Lock application and present login UI
         console.log('[Mucify Auth] No active user session detected.');
@@ -445,9 +499,10 @@ function hideAuthError() {
  * Map Firebase Auth error codes to user-friendly messages
  */
 function handleAuthError(error) {
+    console.error('[Mucify Auth] ❌ Detailed Auth Error:', error?.code, error?.message, error);
     let message = 'An unexpected error occurred. Please try again.';
 
-    switch (error.code) {
+    switch (error?.code) {
         case 'auth/popup-closed-by-user':
             message = 'The sign-in window was closed before completion. Please try again.';
             break;
@@ -461,19 +516,24 @@ function handleAuthError(error) {
         case 'auth/api-key-not-valid':
             message = 'Invalid Firebase API Key. Please update your firebaseConfig in firebase-auth.js.';
             break;
-        case 'auth/unauthorized-domain':
-            message = `Domain "${window.location.hostname}" is not authorized. Add it in Firebase Console > Authentication > Settings > Authorized domains.`;
+        case 'auth/unauthorized-domain': {
+            const currentHost = window.location.hostname || 'file:// (local file)';
+            const port = window.location.port ? `:${window.location.port}` : '';
+            message = `Domain "${currentHost}" is not authorized. In Firebase Console > Authentication > Settings > Authorized domains, add "${currentHost}", or open this app at "http://localhost${port}".`;
             break;
+        }
         case 'auth/operation-not-allowed':
-            message = 'This sign-in provider is not enabled in the Firebase Console (Authentication > Sign-in method).';
+            message = 'This sign-in provider is not enabled in Firebase Console (Authentication > Sign-in method). Please enable Google Sign-In.';
             break;
         case 'auth/account-exists-with-different-credential':
             message = 'An account already exists with this email using a different sign-in method.';
             break;
         default:
-            message = error.message || message;
+            message = error?.code ? `[${error.code}]: ${error.message || message}` : (error?.message || message);
     }
 
+    setButtonLoading(btnLoginGoogle, false, 'Sign in with Google');
+    setButtonLoading(btnLoginMicrosoft, false, 'Sign in with Microsoft');
     showAuthError(message);
 }
 
